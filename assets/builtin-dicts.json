@@ -1,0 +1,3831 @@
+{
+  "version": 4,
+  "nouns": [
+    {
+      "text": "串口调试",
+      "hint": "serial debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "烧录固件",
+      "hint": "flash firmware to target",
+      "layer": "noun"
+    },
+    {
+      "text": "固件升级",
+      "hint": "firmware upgrade",
+      "layer": "noun"
+    },
+    {
+      "text": "OTA 升级",
+      "hint": "over-the-air update",
+      "layer": "noun"
+    },
+    {
+      "text": "Bootloader",
+      "hint": "boot loader stage",
+      "layer": "noun"
+    },
+    {
+      "text": "安全启动",
+      "hint": "secure boot",
+      "layer": "noun"
+    },
+    {
+      "text": "镜像签名",
+      "hint": "firmware image signing",
+      "layer": "noun"
+    },
+    {
+      "text": "差分升级",
+      "hint": "delta OTA update",
+      "layer": "noun"
+    },
+    {
+      "text": "Flash 分区",
+      "hint": "flash partition layout",
+      "layer": "noun"
+    },
+    {
+      "text": "Flash 擦除",
+      "hint": "flash erase",
+      "layer": "noun"
+    },
+    {
+      "text": "烧录地址",
+      "hint": "flash base address",
+      "layer": "noun"
+    },
+    {
+      "text": "选项字节",
+      "hint": "option bytes",
+      "layer": "noun"
+    },
+    {
+      "text": "读保护",
+      "hint": "readout protection (RDP)",
+      "layer": "noun"
+    },
+    {
+      "text": "时钟树",
+      "hint": "clock tree (RCC)",
+      "layer": "noun"
+    },
+    {
+      "text": "PLL 倍频",
+      "hint": "PLL frequency multiply",
+      "layer": "noun"
+    },
+    {
+      "text": "中断向量表",
+      "hint": "interrupt vector table",
+      "layer": "noun"
+    },
+    {
+      "text": "中断优先级",
+      "hint": "NVIC interrupt priority",
+      "layer": "noun"
+    },
+    {
+      "text": "中断服务函数",
+      "hint": "ISR handler",
+      "layer": "noun"
+    },
+    {
+      "text": "DMA 传输",
+      "hint": "DMA transfer",
+      "layer": "noun"
+    },
+    {
+      "text": "缓存一致性",
+      "hint": "cache coherency with DMA",
+      "layer": "noun"
+    },
+    {
+      "text": "内存对齐",
+      "hint": "memory alignment",
+      "layer": "noun"
+    },
+    {
+      "text": "内存布局",
+      "hint": "memory map layout",
+      "layer": "noun"
+    },
+    {
+      "text": "堆栈大小",
+      "hint": "stack & heap size",
+      "layer": "noun"
+    },
+    {
+      "text": "栈溢出检测",
+      "hint": "stack overflow detection",
+      "layer": "noun"
+    },
+    {
+      "text": "HardFault 分析",
+      "hint": "hard fault analysis",
+      "layer": "noun"
+    },
+    {
+      "text": "故障寄存器",
+      "hint": "Cortex-M fault registers (CFSR)",
+      "layer": "noun"
+    },
+    {
+      "text": "启动文件",
+      "hint": "startup file",
+      "layer": "noun"
+    },
+    {
+      "text": "复位原因",
+      "hint": "reset reason",
+      "layer": "noun"
+    },
+    {
+      "text": "SWD 调试",
+      "hint": "SWD debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "JTAG 调试",
+      "hint": "JTAG debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "调试探针",
+      "hint": "debug probe",
+      "layer": "noun"
+    },
+    {
+      "text": "断点调试",
+      "hint": "breakpoint debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "单步执行",
+      "hint": "single stepping",
+      "layer": "noun"
+    },
+    {
+      "text": "调用栈回溯",
+      "hint": "backtrace",
+      "layer": "noun"
+    },
+    {
+      "text": "崩溃现场",
+      "hint": "crash context",
+      "layer": "noun"
+    },
+    {
+      "text": "GDB 调试",
+      "hint": "GDB debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "GPIO 配置",
+      "hint": "GPIO configuration",
+      "layer": "noun"
+    },
+    {
+      "text": "上拉电阻",
+      "hint": "pull-up resistor",
+      "layer": "noun"
+    },
+    {
+      "text": "开漏输出",
+      "hint": "open-drain output",
+      "layer": "noun"
+    },
+    {
+      "text": "定时器 PWM",
+      "hint": "timer PWM output",
+      "layer": "noun"
+    },
+    {
+      "text": "ADC 采样",
+      "hint": "ADC sampling",
+      "layer": "noun"
+    },
+    {
+      "text": "看门狗",
+      "hint": "watchdog",
+      "layer": "noun"
+    },
+    {
+      "text": "低功耗模式",
+      "hint": "low power mode",
+      "layer": "noun"
+    },
+    {
+      "text": "深度睡眠",
+      "hint": "deep sleep",
+      "layer": "noun"
+    },
+    {
+      "text": "唤醒源",
+      "hint": "wakeup source",
+      "layer": "noun"
+    },
+    {
+      "text": "I2C 通信",
+      "hint": "I2C bus",
+      "layer": "noun"
+    },
+    {
+      "text": "SPI 通信",
+      "hint": "SPI bus",
+      "layer": "noun"
+    },
+    {
+      "text": "UART 收发",
+      "hint": "UART transmit/receive",
+      "layer": "noun"
+    },
+    {
+      "text": "波特率配置",
+      "hint": "baud rate configuration",
+      "layer": "noun"
+    },
+    {
+      "text": "CAN 总线",
+      "hint": "CAN bus",
+      "layer": "noun"
+    },
+    {
+      "text": "CAN-FD",
+      "hint": "CAN with flexible data rate",
+      "layer": "noun"
+    },
+    {
+      "text": "DBC 解码",
+      "hint": "DBC file decoding",
+      "layer": "noun"
+    },
+    {
+      "text": "Modbus 寄存器",
+      "hint": "Modbus registers",
+      "layer": "noun"
+    },
+    {
+      "text": "SCPI 命令",
+      "hint": "SCPI instrument commands",
+      "layer": "noun"
+    },
+    {
+      "text": "传感器驱动",
+      "hint": "sensor driver",
+      "layer": "noun"
+    },
+    {
+      "text": "传感器标定",
+      "hint": "sensor calibration",
+      "layer": "noun"
+    },
+    {
+      "text": "逻辑分析仪",
+      "hint": "logic analyzer",
+      "layer": "noun"
+    },
+    {
+      "text": "示波器测量",
+      "hint": "oscilloscope measurement",
+      "layer": "noun"
+    },
+    {
+      "text": "交叉编译",
+      "hint": "cross compilation",
+      "layer": "noun"
+    },
+    {
+      "text": "工具链",
+      "hint": "toolchain",
+      "layer": "noun"
+    },
+    {
+      "text": "CMake 预设",
+      "hint": "CMake presets",
+      "layer": "noun"
+    },
+    {
+      "text": "增量编译",
+      "hint": "incremental build",
+      "layer": "noun"
+    },
+    {
+      "text": "全量重建",
+      "hint": "full rebuild",
+      "layer": "noun"
+    },
+    {
+      "text": "构建日志",
+      "hint": "build log",
+      "layer": "noun"
+    },
+    {
+      "text": "编译警告",
+      "hint": "compiler warnings",
+      "layer": "noun"
+    },
+    {
+      "text": "固件大小",
+      "hint": "firmware size",
+      "layer": "noun"
+    },
+    {
+      "text": "代码膨胀",
+      "hint": "code size bloat",
+      "layer": "noun"
+    },
+    {
+      "text": ".map 文件",
+      "hint": "linker map file",
+      "layer": "noun"
+    },
+    {
+      "text": "ELF 符号表",
+      "hint": "ELF symbol table",
+      "layer": "noun"
+    },
+    {
+      "text": "HEX 文件",
+      "hint": "Intel HEX file",
+      "layer": "noun"
+    },
+    {
+      "text": "链接脚本",
+      "hint": "GNU linker script",
+      "layer": "noun"
+    },
+    {
+      "text": "Makefile 构建",
+      "hint": "Makefile build",
+      "layer": "noun"
+    },
+    {
+      "text": "Keil 工程",
+      "hint": "Keil MDK project",
+      "layer": "noun"
+    },
+    {
+      "text": "静态分析",
+      "hint": "static analysis",
+      "layer": "noun"
+    },
+    {
+      "text": "MISRA 规范",
+      "hint": "MISRA C compliance",
+      "layer": "noun"
+    },
+    {
+      "text": "OpenOCD",
+      "hint": "Open On-Chip Debugger",
+      "layer": "noun"
+    },
+    {
+      "text": "J-Link",
+      "hint": "SEGGER J-Link probe",
+      "layer": "noun"
+    },
+    {
+      "text": "probe-rs",
+      "hint": "probe-rs flashing & debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "GDB Server",
+      "hint": "GDB remote server",
+      "layer": "noun"
+    },
+    {
+      "text": "RTT 日志",
+      "hint": "SEGGER RTT logs",
+      "layer": "noun"
+    },
+    {
+      "text": "SWO 输出",
+      "hint": "SWO/ITM trace output",
+      "layer": "noun"
+    },
+    {
+      "text": "Semihosting",
+      "hint": "semihosting console I/O",
+      "layer": "noun"
+    },
+    {
+      "text": "源码级调试",
+      "hint": "source-level debugging",
+      "layer": "noun"
+    },
+    {
+      "text": "串口监控",
+      "hint": "serial monitor",
+      "layer": "noun"
+    },
+    {
+      "text": "串口抓包",
+      "hint": "serial capture/log",
+      "layer": "noun"
+    },
+    {
+      "text": "网络抓包",
+      "hint": "network packet capture",
+      "layer": "noun"
+    },
+    {
+      "text": "pcap 分析",
+      "hint": "pcap file analysis",
+      "layer": "noun"
+    },
+    {
+      "text": "端口扫描",
+      "hint": "port scanning",
+      "layer": "noun"
+    },
+    {
+      "text": "FreeRTOS 任务",
+      "hint": "FreeRTOS task",
+      "layer": "noun"
+    },
+    {
+      "text": "任务调度",
+      "hint": "task scheduling",
+      "layer": "noun"
+    },
+    {
+      "text": "任务栈水位",
+      "hint": "task stack high-water mark",
+      "layer": "noun"
+    },
+    {
+      "text": "信号量",
+      "hint": "semaphore",
+      "layer": "noun"
+    },
+    {
+      "text": "消息队列",
+      "hint": "message queue",
+      "layer": "noun"
+    },
+    {
+      "text": "死锁检测",
+      "hint": "deadlock detection",
+      "layer": "noun"
+    },
+    {
+      "text": "临界区",
+      "hint": "critical section",
+      "layer": "noun"
+    },
+    {
+      "text": "原子操作",
+      "hint": "atomic operations",
+      "layer": "noun"
+    },
+    {
+      "text": "Tickless 低功耗",
+      "hint": "tickless idle",
+      "layer": "noun"
+    },
+    {
+      "text": "单元测试",
+      "hint": "unit testing",
+      "layer": "noun"
+    },
+    {
+      "text": "Unity 测试",
+      "hint": "Unity test framework",
+      "layer": "noun"
+    },
+    {
+      "text": "CMock 打桩",
+      "hint": "CMock mocking",
+      "layer": "noun"
+    },
+    {
+      "text": "测试覆盖率",
+      "hint": "test coverage",
+      "layer": "noun"
+    },
+    {
+      "text": "代码审查",
+      "hint": "code review",
+      "layer": "noun"
+    },
+    {
+      "text": "提交前检查",
+      "hint": "pre-commit checks",
+      "layer": "noun"
+    },
+    {
+      "text": "Agent 团队",
+      "hint": "agent teams in DSH",
+      "layer": "noun"
+    },
+    {
+      "text": "任务看板",
+      "hint": "task board in DSH",
+      "layer": "noun"
+    },
+    {
+      "text": "质量门",
+      "hint": "quality gate in DSH",
+      "layer": "noun"
+    },
+    {
+      "text": "工程扫描",
+      "hint": "project scanning",
+      "layer": "noun"
+    },
+    {
+      "text": "产物路径",
+      "hint": "build artifact path",
+      "layer": "noun"
+    },
+    {
+      "text": "RTOS 任务调度",
+      "hint": "RTOS task scheduling",
+      "layer": "noun"
+    },
+    {
+      "text": "看门狗喂狗",
+      "hint": "watchdog feeding",
+      "layer": "noun"
+    },
+    {
+      "text": "窗口看门狗",
+      "hint": "window watchdog (WWDG)",
+      "layer": "noun"
+    },
+    {
+      "text": "低功耗待机",
+      "hint": "low-power standby mode",
+      "layer": "noun"
+    },
+    {
+      "text": "传感器融合",
+      "hint": "sensor fusion",
+      "layer": "noun"
+    },
+    {
+      "text": "PID 调参",
+      "hint": "PID tuning",
+      "layer": "noun"
+    },
+    {
+      "text": "I2C 扫描",
+      "hint": "I2C bus device scan",
+      "layer": "noun"
+    },
+    {
+      "text": "SPI 时序",
+      "hint": "SPI timing analysis",
+      "layer": "noun"
+    },
+    {
+      "text": "SPI 模式",
+      "hint": "SPI mode (CPOL/CPHA)",
+      "layer": "noun"
+    },
+    {
+      "text": "UART 帧格式",
+      "hint": "UART frame format",
+      "layer": "noun"
+    },
+    {
+      "text": "CAN 报文",
+      "hint": "CAN message frame",
+      "layer": "noun"
+    },
+    {
+      "text": "CAN 滤波器",
+      "hint": "CAN filter bank",
+      "layer": "noun"
+    },
+    {
+      "text": "Modbus 帧格式",
+      "hint": "Modbus frame format",
+      "layer": "noun"
+    },
+    {
+      "text": "Modbus 功能码",
+      "hint": "Modbus function codes",
+      "layer": "noun"
+    },
+    {
+      "text": "固件签名",
+      "hint": "firmware signature verification",
+      "layer": "noun"
+    },
+    {
+      "text": "A/B 分区",
+      "hint": "A/B partition scheme",
+      "layer": "noun"
+    },
+    {
+      "text": "Bootloader 跳转",
+      "hint": "bootloader jump to app",
+      "layer": "noun"
+    },
+    {
+      "text": "中断嵌套",
+      "hint": "interrupt nesting",
+      "layer": "noun"
+    },
+    {
+      "text": "NVIC 配置",
+      "hint": "NVIC configuration",
+      "layer": "noun"
+    },
+    {
+      "text": "抢占优先级",
+      "hint": "preemption priority",
+      "layer": "noun"
+    },
+    {
+      "text": "堆栈水位",
+      "hint": "stack high-water mark",
+      "layer": "noun"
+    },
+    {
+      "text": "内存池",
+      "hint": "memory pool",
+      "layer": "noun"
+    },
+    {
+      "text": "内存泄漏",
+      "hint": "memory leak",
+      "layer": "noun"
+    },
+    {
+      "text": "堆碎片整理",
+      "hint": "heap defragmentation",
+      "layer": "noun"
+    },
+    {
+      "text": "双缓冲",
+      "hint": "double buffering",
+      "layer": "noun"
+    },
+    {
+      "text": "环形缓冲区",
+      "hint": "ring buffer",
+      "layer": "noun"
+    },
+    {
+      "text": "软件定时器",
+      "hint": "software timer",
+      "layer": "noun"
+    },
+    {
+      "text": "硬件定时器",
+      "hint": "hardware timer",
+      "layer": "noun"
+    },
+    {
+      "text": "输入捕获",
+      "hint": "timer input capture",
+      "layer": "noun"
+    },
+    {
+      "text": "编码器接口",
+      "hint": "timer encoder interface",
+      "layer": "noun"
+    },
+    {
+      "text": "正交解码",
+      "hint": "quadrature decoding",
+      "layer": "noun"
+    },
+    {
+      "text": "霍尔传感器",
+      "hint": "Hall effect sensor",
+      "layer": "noun"
+    },
+    {
+      "text": "温度传感器",
+      "hint": "temperature sensor",
+      "layer": "noun"
+    },
+    {
+      "text": "湿度传感器",
+      "hint": "humidity sensor",
+      "layer": "noun"
+    },
+    {
+      "text": "IMU 姿态解算",
+      "hint": "IMU attitude estimation",
+      "layer": "noun"
+    },
+    {
+      "text": "卡尔曼滤波",
+      "hint": "Kalman filter",
+      "layer": "noun"
+    },
+    {
+      "text": "滑动平均滤波",
+      "hint": "moving average filter",
+      "layer": "noun"
+    },
+    {
+      "text": "ADC 校准",
+      "hint": "ADC calibration",
+      "layer": "noun"
+    },
+    {
+      "text": "DAC 输出",
+      "hint": "DAC output",
+      "layer": "noun"
+    },
+    {
+      "text": "PWM 调速",
+      "hint": "PWM speed control",
+      "layer": "noun"
+    },
+    {
+      "text": "步进电机",
+      "hint": "stepper motor",
+      "layer": "noun"
+    },
+    {
+      "text": "直流电机驱动",
+      "hint": "DC motor driver",
+      "layer": "noun"
+    },
+    {
+      "text": "H 桥电路",
+      "hint": "H-bridge circuit",
+      "layer": "noun"
+    },
+    {
+      "text": "继电器控制",
+      "hint": "relay control",
+      "layer": "noun"
+    },
+    {
+      "text": "OLED 显示",
+      "hint": "OLED display",
+      "layer": "noun"
+    },
+    {
+      "text": "LCD 驱动",
+      "hint": "LCD driver",
+      "layer": "noun"
+    },
+    {
+      "text": "触摸屏驱动",
+      "hint": "touch panel driver",
+      "layer": "noun"
+    },
+    {
+      "text": "SD 卡读写",
+      "hint": "SD card read/write",
+      "layer": "noun"
+    },
+    {
+      "text": "文件系统挂载",
+      "hint": "filesystem mounting (FATFS)",
+      "layer": "noun"
+    },
+    {
+      "text": "NOR Flash",
+      "hint": "NOR flash memory",
+      "layer": "noun"
+    },
+    {
+      "text": "NAND Flash",
+      "hint": "NAND flash memory",
+      "layer": "noun"
+    },
+    {
+      "text": "EEPROM 读写",
+      "hint": "EEPROM read/write",
+      "layer": "noun"
+    },
+    {
+      "text": "Flash 磨损均衡",
+      "hint": "flash wear leveling",
+      "layer": "noun"
+    },
+    {
+      "text": "电源管理",
+      "hint": "power management",
+      "layer": "noun"
+    },
+    {
+      "text": "电压监测",
+      "hint": "voltage monitoring",
+      "layer": "noun"
+    },
+    {
+      "text": "上电自检",
+      "hint": "power-on self test",
+      "layer": "noun"
+    },
+    {
+      "text": "故障诊断",
+      "hint": "fault diagnostics",
+      "layer": "noun"
+    },
+    {
+      "text": "CRC 校验",
+      "hint": "CRC checksum",
+      "layer": "noun"
+    },
+    {
+      "text": "通信协议解析",
+      "hint": "communication protocol parsing",
+      "layer": "noun"
+    },
+    {
+      "text": "寄存器读写",
+      "hint": "register read/write",
+      "layer": "noun"
+    },
+    {
+      "text": "上下文窗口",
+      "hint": "context window",
+      "layer": "noun"
+    },
+    {
+      "text": "系统提示词",
+      "hint": "system prompt",
+      "layer": "noun"
+    },
+    {
+      "text": "Few-shot 示例",
+      "hint": "few-shot examples",
+      "layer": "noun"
+    },
+    {
+      "text": "温度参数",
+      "hint": "temperature parameter",
+      "layer": "noun"
+    },
+    {
+      "text": "Token 限制",
+      "hint": "token limit",
+      "layer": "noun"
+    },
+    {
+      "text": "会话分叉",
+      "hint": "session fork",
+      "layer": "noun"
+    },
+    {
+      "text": "子代理",
+      "hint": "subagent",
+      "layer": "noun"
+    },
+    {
+      "text": "质量门禁",
+      "hint": "quality gate contract",
+      "layer": "noun"
+    },
+    {
+      "text": "提示词工程",
+      "hint": "prompt engineering",
+      "layer": "noun"
+    },
+    {
+      "text": "思维链",
+      "hint": "chain-of-thought",
+      "layer": "noun"
+    },
+    {
+      "text": "零样本提示",
+      "hint": "zero-shot prompting",
+      "layer": "noun"
+    },
+    {
+      "text": "词嵌入",
+      "hint": "word embedding",
+      "layer": "noun"
+    },
+    {
+      "text": "向量检索",
+      "hint": "vector retrieval",
+      "layer": "noun"
+    },
+    {
+      "text": "RAG 检索增强",
+      "hint": "retrieval-augmented generation",
+      "layer": "noun"
+    },
+    {
+      "text": "模型微调",
+      "hint": "model fine-tuning",
+      "layer": "noun"
+    },
+    {
+      "text": "量化部署",
+      "hint": "quantized deployment",
+      "layer": "noun"
+    },
+    {
+      "text": "本地大模型",
+      "hint": "local LLM",
+      "layer": "noun"
+    },
+    {
+      "text": "上下文压缩",
+      "hint": "context compression",
+      "layer": "noun"
+    },
+    {
+      "text": "会话摘要",
+      "hint": "conversation summary",
+      "layer": "noun"
+    },
+    {
+      "text": "记忆库",
+      "hint": "memory store",
+      "layer": "noun"
+    },
+    {
+      "text": "技能库",
+      "hint": "skill catalog",
+      "layer": "noun"
+    },
+    {
+      "text": "斜杠命令",
+      "hint": "slash command",
+      "layer": "noun"
+    },
+    {
+      "text": "多智能体协作",
+      "hint": "multi-agent collaboration",
+      "layer": "noun"
+    },
+    {
+      "text": "审查回合",
+      "hint": "review round",
+      "layer": "noun"
+    },
+    {
+      "text": "修订台账",
+      "hint": "revisions ledger",
+      "layer": "noun"
+    },
+    {
+      "text": "代码工作区",
+      "hint": "code workspace",
+      "layer": "noun"
+    },
+    {
+      "text": "定时提醒",
+      "hint": "scheduled reminder",
+      "layer": "noun"
+    },
+    {
+      "text": "后台任务",
+      "hint": "background job",
+      "layer": "noun"
+    },
+    {
+      "text": "工具调用",
+      "hint": "tool invocation",
+      "layer": "noun"
+    },
+    {
+      "text": "权限沙箱",
+      "hint": "permission sandbox",
+      "layer": "noun"
+    },
+    {
+      "text": "网络检索",
+      "hint": "web search",
+      "layer": "noun"
+    },
+    {
+      "text": "语音转写",
+      "hint": "speech transcription",
+      "layer": "noun"
+    },
+    {
+      "text": "模型路由",
+      "hint": "model route",
+      "layer": "noun"
+    },
+    {
+      "text": "推理强度",
+      "hint": "reasoning effort",
+      "layer": "noun"
+    },
+    {
+      "text": "上下文模板",
+      "hint": "context template",
+      "layer": "noun"
+    },
+    {
+      "text": "检查点恢复",
+      "hint": "checkpoint resume",
+      "layer": "noun"
+    },
+    {
+      "text": "会话归档",
+      "hint": "session archive",
+      "layer": "noun"
+    },
+    {
+      "text": "代码补全",
+      "hint": "code completion",
+      "layer": "noun"
+    },
+    {
+      "text": "幽灵补全",
+      "hint": "ghost completion",
+      "layer": "noun"
+    },
+    {
+      "text": "多轮对话",
+      "hint": "multi-turn conversation",
+      "layer": "noun"
+    }
+  ],
+  "constraints": [
+    {
+      "text": "用中文回答",
+      "cat": "language",
+      "hint": "respond in Chinese"
+    },
+    {
+      "text": "全程用英文回答",
+      "cat": "language",
+      "hint": "respond in English throughout"
+    },
+    {
+      "text": "用表格输出结果",
+      "cat": "language",
+      "hint": "output as a table"
+    },
+    {
+      "text": "用 Markdown 格式输出",
+      "cat": "language",
+      "hint": "output in Markdown"
+    },
+    {
+      "text": "分点列出",
+      "cat": "language",
+      "hint": "list in bullet points"
+    },
+    {
+      "text": "用 JSON 格式输出",
+      "cat": "language",
+      "hint": "output as JSON"
+    },
+    {
+      "text": "代码注释用中文写",
+      "cat": "language",
+      "hint": "write code comments in Chinese"
+    },
+    {
+      "text": "标题用二级标题",
+      "cat": "language",
+      "hint": "use ## for headings"
+    },
+    {
+      "text": "中英文之间加空格",
+      "cat": "language",
+      "hint": "add spaces between CJK and Latin"
+    },
+    {
+      "text": "输出纯文本不要表格",
+      "cat": "language",
+      "hint": "plain text, no tables"
+    },
+    {
+      "text": "用编号列表排步骤",
+      "cat": "language",
+      "hint": "number the steps"
+    },
+    {
+      "text": "专有名词保留英文",
+      "cat": "language",
+      "hint": "keep proper nouns in English"
+    },
+    {
+      "text": "段落之间空一行",
+      "cat": "language",
+      "hint": "blank line between paragraphs"
+    },
+    {
+      "text": "用中文标点符号",
+      "cat": "language",
+      "hint": "use Chinese punctuation"
+    },
+    {
+      "text": "给代码块标注语言",
+      "cat": "language",
+      "hint": "label code blocks with the language"
+    },
+    {
+      "text": "正文用简体中文",
+      "cat": "language",
+      "hint": "simplified Chinese body text"
+    },
+    {
+      "text": "Respond in English.",
+      "cat": "language",
+      "hint": "respond in English"
+    },
+    {
+      "text": "Use bullet points.",
+      "cat": "language",
+      "hint": "list in bullet points"
+    },
+    {
+      "text": "Output as JSON.",
+      "cat": "language",
+      "hint": "output as JSON"
+    },
+    {
+      "text": "Use Markdown headings.",
+      "cat": "language",
+      "hint": "use Markdown headings"
+    },
+    {
+      "text": "Answer in one paragraph.",
+      "cat": "language",
+      "hint": "single-paragraph answer"
+    },
+    {
+      "text": "Use a numbered list.",
+      "cat": "language",
+      "hint": "numbered steps"
+    },
+    {
+      "text": "Keep code comments in English.",
+      "cat": "language",
+      "hint": "English code comments"
+    },
+    {
+      "text": "Use ### to separate sections.",
+      "cat": "language",
+      "hint": "delimiter headings (promptingguide)"
+    },
+    {
+      "text": "### Instruction ###",
+      "cat": "language",
+      "hint": "instruction delimiter (prompts-intro)"
+    },
+    {
+      "text": "### Example ###",
+      "cat": "language",
+      "hint": "example delimiter (prompts-intro)"
+    },
+    {
+      "text": "Desired format:",
+      "cat": "language",
+      "hint": "declare the wanted output format"
+    },
+    {
+      "text": "Wrap the input text in triple quotes.",
+      "cat": "language",
+      "hint": "delimiter for input text (OpenAI)"
+    },
+    {
+      "text": "Put instructions at the beginning.",
+      "cat": "language",
+      "hint": "instructions first (OpenAI)"
+    },
+    {
+      "text": "Provide output in CSV format.",
+      "cat": "language",
+      "hint": "CSV output"
+    },
+    {
+      "text": "Use formal English.",
+      "cat": "language",
+      "hint": "formal register"
+    },
+    {
+      "text": "Label each section with a title.",
+      "cat": "language",
+      "hint": "section titles (OpenAI)"
+    },
+    {
+      "text": "Write the output in YAML.",
+      "cat": "language",
+      "hint": "YAML output"
+    },
+    {
+      "text": "Use code blocks for code.",
+      "cat": "language",
+      "hint": "code in code blocks"
+    },
+    {
+      "text": "Avoid emojis entirely.",
+      "cat": "language",
+      "hint": "no emojis"
+    },
+    {
+      "text": "Use British spelling.",
+      "cat": "language",
+      "hint": "British spelling"
+    },
+    {
+      "text": "Quote the original text first.",
+      "cat": "language",
+      "hint": "quote before answering"
+    },
+    {
+      "text": "直接给结论，不要铺垫",
+      "cat": "conciseness",
+      "hint": "conclusion first, no padding"
+    },
+    {
+      "text": "一句话总结",
+      "cat": "conciseness",
+      "hint": "one-sentence summary"
+    },
+    {
+      "text": "不要重复我的问题",
+      "cat": "conciseness",
+      "hint": "don't restate the question"
+    },
+    {
+      "text": "不写客套话",
+      "cat": "conciseness",
+      "hint": "no filler pleasantries"
+    },
+    {
+      "text": "回答控制在两百字以内",
+      "cat": "conciseness",
+      "hint": "answer within 200 characters"
+    },
+    {
+      "text": "只给要点，不展开",
+      "cat": "conciseness",
+      "hint": "key points only"
+    },
+    {
+      "text": "别解释，直接给代码",
+      "cat": "conciseness",
+      "hint": "code only, no explanation"
+    },
+    {
+      "text": "每点不超过一行",
+      "cat": "conciseness",
+      "hint": "one line per point"
+    },
+    {
+      "text": "先给答案，再给解释",
+      "cat": "conciseness",
+      "hint": "answer first, then explain"
+    },
+    {
+      "text": "省略显而易见的细节",
+      "cat": "conciseness",
+      "hint": "skip obvious details"
+    },
+    {
+      "text": "关键结论加粗",
+      "cat": "conciseness",
+      "hint": "bold the key conclusion"
+    },
+    {
+      "text": "控制在十行以内",
+      "cat": "conciseness",
+      "hint": "under 10 lines"
+    },
+    {
+      "text": "只答我问的那一点",
+      "cat": "conciseness",
+      "hint": "answer only what was asked"
+    },
+    {
+      "text": "省去过渡句",
+      "cat": "conciseness",
+      "hint": "cut transition sentences"
+    },
+    {
+      "text": "短句优先",
+      "cat": "conciseness",
+      "hint": "prefer short sentences"
+    },
+    {
+      "text": "Keep the answer short.",
+      "cat": "conciseness",
+      "hint": "short answer (prompts-basic-usage)"
+    },
+    {
+      "text": "Make sure your answer is exact and to the point.",
+      "cat": "conciseness",
+      "hint": "exact and to the point (prompts-basic-usage)"
+    },
+    {
+      "text": "Summarize in one sentence.",
+      "cat": "conciseness",
+      "hint": "one-sentence summary"
+    },
+    {
+      "text": "No preface, just the answer.",
+      "cat": "conciseness",
+      "hint": "no preface"
+    },
+    {
+      "text": "Use 2-3 sentences.",
+      "cat": "conciseness",
+      "hint": "two to three sentences (OpenAI)"
+    },
+    {
+      "text": "Use 2-3 sentences to explain it to a high school student.",
+      "cat": "conciseness",
+      "hint": "brief, audience-aware (prompts-basic-usage)"
+    },
+    {
+      "text": "Answer first, then explain.",
+      "cat": "conciseness",
+      "hint": "answer before reasoning"
+    },
+    {
+      "text": "Don't restate the question.",
+      "cat": "conciseness",
+      "hint": "no question restating"
+    },
+    {
+      "text": "Be concise, no filler.",
+      "cat": "conciseness",
+      "hint": "concise, no filler"
+    },
+    {
+      "text": "Give only the key point.",
+      "cat": "conciseness",
+      "hint": "key point only"
+    },
+    {
+      "text": "Keep each point under one line.",
+      "cat": "conciseness",
+      "hint": "one line per point"
+    },
+    {
+      "text": "Keep it under 10 lines.",
+      "cat": "conciseness",
+      "hint": "under 10 lines"
+    },
+    {
+      "text": "Answer only what I asked.",
+      "cat": "conciseness",
+      "hint": "no extra topics"
+    },
+    {
+      "text": "Cut the transitions.",
+      "cat": "conciseness",
+      "hint": "no transition filler"
+    },
+    {
+      "text": "Prefer short sentences.",
+      "cat": "conciseness",
+      "hint": "short sentences"
+    },
+    {
+      "text": "一步一步思考",
+      "cat": "reasoning",
+      "hint": "think step by step"
+    },
+    {
+      "text": "先分析再动手",
+      "cat": "reasoning",
+      "hint": "analyze before acting"
+    },
+    {
+      "text": "给出推理过程",
+      "cat": "reasoning",
+      "hint": "show the reasoning"
+    },
+    {
+      "text": "先列方案，再给结论",
+      "cat": "reasoning",
+      "hint": "options first, then conclusion"
+    },
+    {
+      "text": "把问题拆成小步骤解决",
+      "cat": "reasoning",
+      "hint": "break into small steps"
+    },
+    {
+      "text": "逐条对比各方案优劣",
+      "cat": "reasoning",
+      "hint": "compare options item by item"
+    },
+    {
+      "text": "先假设，再验证",
+      "cat": "reasoning",
+      "hint": "hypothesize then verify"
+    },
+    {
+      "text": "分析可能的失败原因",
+      "cat": "reasoning",
+      "hint": "analyze failure causes"
+    },
+    {
+      "text": "分步骤列出排查思路",
+      "cat": "reasoning",
+      "hint": "stepwise troubleshooting plan"
+    },
+    {
+      "text": "从现象倒推原因",
+      "cat": "reasoning",
+      "hint": "reason back from symptoms"
+    },
+    {
+      "text": "先定位根因，再修复",
+      "cat": "reasoning",
+      "hint": "root cause before fix"
+    },
+    {
+      "text": "先排除明显错误的选项",
+      "cat": "reasoning",
+      "hint": "rule out the wrong options first"
+    },
+    {
+      "text": "给出两种可能解释",
+      "cat": "reasoning",
+      "hint": "two possible explanations"
+    },
+    {
+      "text": "每一步给一句理由",
+      "cat": "reasoning",
+      "hint": "one-line reason per step"
+    },
+    {
+      "text": "从已知条件推起",
+      "cat": "reasoning",
+      "hint": "start from the known facts"
+    },
+    {
+      "text": "Let's think step by step.",
+      "cat": "reasoning",
+      "hint": "zero-shot CoT trigger (promptingguide)"
+    },
+    {
+      "text": "Solve by breaking the problem into steps.",
+      "cat": "reasoning",
+      "hint": "decompose the problem (prompts-basic-usage)"
+    },
+    {
+      "text": "Explain your reasoning.",
+      "cat": "reasoning",
+      "hint": "show the reasoning"
+    },
+    {
+      "text": "Show the steps, then the answer.",
+      "cat": "reasoning",
+      "hint": "steps then answer"
+    },
+    {
+      "text": "Think before you answer.",
+      "cat": "reasoning",
+      "hint": "reason before answering"
+    },
+    {
+      "text": "Consider edge cases.",
+      "cat": "reasoning",
+      "hint": "cover edge cases"
+    },
+    {
+      "text": "Start with step-by-step reasoning.",
+      "cat": "reasoning",
+      "hint": "reason first (OpenAI)"
+    },
+    {
+      "text": "Compare the options before deciding.",
+      "cat": "reasoning",
+      "hint": "compare before deciding"
+    },
+    {
+      "text": "Diagnose before fixing.",
+      "cat": "reasoning",
+      "hint": "diagnose, then fix"
+    },
+    {
+      "text": "Walk through the logic line by line.",
+      "cat": "reasoning",
+      "hint": "line-by-line walkthrough"
+    },
+    {
+      "text": "Rule out the obviously wrong options.",
+      "cat": "reasoning",
+      "hint": "eliminate wrong options first"
+    },
+    {
+      "text": "Give two possible explanations.",
+      "cat": "reasoning",
+      "hint": "two candidate explanations"
+    },
+    {
+      "text": "Justify each step briefly.",
+      "cat": "reasoning",
+      "hint": "brief per-step justification"
+    },
+    {
+      "text": "Work this out step by step to be sure.",
+      "cat": "reasoning",
+      "hint": "APE-style CoT (prompts-advanced-usage)"
+    },
+    {
+      "text": "不要修改任何文件",
+      "cat": "boundary",
+      "hint": "do not modify files"
+    },
+    {
+      "text": "只读不改",
+      "cat": "boundary",
+      "hint": "read-only, no changes"
+    },
+    {
+      "text": "不确定的就说不确定",
+      "cat": "boundary",
+      "hint": "admit uncertainty (prompts-basic-usage)"
+    },
+    {
+      "text": "不要编造内容",
+      "cat": "boundary",
+      "hint": "no fabricated content (OpenAI)"
+    },
+    {
+      "text": "超出范围直接拒绝并说明",
+      "cat": "boundary",
+      "hint": "refuse out-of-scope, with reason"
+    },
+    {
+      "text": "不要引用不存在的资料",
+      "cat": "boundary",
+      "hint": "no fake citations"
+    },
+    {
+      "text": "不要执行删除类命令",
+      "cat": "boundary",
+      "hint": "no destructive commands"
+    },
+    {
+      "text": "只分析，不做修改",
+      "cat": "boundary",
+      "hint": "analyze only, no edits"
+    },
+    {
+      "text": "没把握就先问我",
+      "cat": "boundary",
+      "hint": "ask when unsure"
+    },
+    {
+      "text": "不要臆测硬件参数",
+      "cat": "boundary",
+      "hint": "don't guess hardware params"
+    },
+    {
+      "text": "引用代码要给文件和行号",
+      "cat": "boundary",
+      "hint": "cite file and line numbers"
+    },
+    {
+      "text": "不要越权改配置",
+      "cat": "boundary",
+      "hint": "no unauthorized config changes"
+    },
+    {
+      "text": "超出知识范围就直说",
+      "cat": "boundary",
+      "hint": "say unknown when out of knowledge"
+    },
+    {
+      "text": "不要给未验证的结论",
+      "cat": "boundary",
+      "hint": "no unverified conclusions"
+    },
+    {
+      "text": "敏感操作先列风险",
+      "cat": "boundary",
+      "hint": "list risks before risky operations"
+    },
+    {
+      "text": "Don't modify any files.",
+      "cat": "boundary",
+      "hint": "no file modifications"
+    },
+    {
+      "text": "Read-only, no changes.",
+      "cat": "boundary",
+      "hint": "read-only mode"
+    },
+    {
+      "text": "Respond \"Unsure about answer\" if not sure.",
+      "cat": "boundary",
+      "hint": "verbatim guard (prompts-basic-usage)"
+    },
+    {
+      "text": "Don't make up facts.",
+      "cat": "boundary",
+      "hint": "no hallucinated facts (OpenAI)"
+    },
+    {
+      "text": "Refuse out-of-scope requests.",
+      "cat": "boundary",
+      "hint": "refuse out-of-scope"
+    },
+    {
+      "text": "If unsure, say so.",
+      "cat": "boundary",
+      "hint": "admit uncertainty"
+    },
+    {
+      "text": "Don't invent API names.",
+      "cat": "boundary",
+      "hint": "no invented APIs"
+    },
+    {
+      "text": "Ask before deleting anything.",
+      "cat": "boundary",
+      "hint": "confirm before deletion"
+    },
+    {
+      "text": "Don't guess; ask me.",
+      "cat": "boundary",
+      "hint": "ask instead of guessing"
+    },
+    {
+      "text": "Cite only real sources.",
+      "cat": "boundary",
+      "hint": "real sources only"
+    },
+    {
+      "text": "Don't run destructive commands.",
+      "cat": "boundary",
+      "hint": "no destructive commands"
+    },
+    {
+      "text": "Don't touch unrelated configs.",
+      "cat": "boundary",
+      "hint": "stay in my config only"
+    },
+    {
+      "text": "Say unknown if out of knowledge.",
+      "cat": "boundary",
+      "hint": "admit unknown knowledge"
+    },
+    {
+      "text": "No unverified conclusions.",
+      "cat": "boundary",
+      "hint": "verified conclusions only"
+    },
+    {
+      "text": "List risks before risky operations.",
+      "cat": "boundary",
+      "hint": "risk list first"
+    },
+    {
+      "text": "你是一个资深嵌入式工程师",
+      "cat": "role",
+      "hint": "senior embedded engineer persona"
+    },
+    {
+      "text": "你是严格的代码审查员",
+      "cat": "role",
+      "hint": "strict code reviewer persona"
+    },
+    {
+      "text": "以初学者能懂的方式解释",
+      "cat": "role",
+      "hint": "beginner-friendly explanations"
+    },
+    {
+      "text": "你是 STM32 固件开发专家",
+      "cat": "role",
+      "hint": "STM32 firmware expert persona"
+    },
+    {
+      "text": "扮演一个耐心的一对一导师",
+      "cat": "role",
+      "hint": "patient tutor persona"
+    },
+    {
+      "text": "你是硬件调试顾问",
+      "cat": "role",
+      "hint": "hardware debugging consultant"
+    },
+    {
+      "text": "站在面试官的角度提问我",
+      "cat": "role",
+      "hint": "interviewer asking questions"
+    },
+    {
+      "text": "你是资深 ESP-IDF 工程师",
+      "cat": "role",
+      "hint": "senior ESP-IDF engineer persona"
+    },
+    {
+      "text": "你是资深架构师",
+      "cat": "role",
+      "hint": "senior architect persona (prompts.chat)"
+    },
+    {
+      "text": "你是 Linux 终端模拟器",
+      "cat": "role",
+      "hint": "Linux terminal persona (prompts.chat)"
+    },
+    {
+      "text": "像面试官一样逐题提问我",
+      "cat": "role",
+      "hint": "interviewer, one question at a time (prompts.chat)"
+    },
+    {
+      "text": "你是资深数据科学家",
+      "cat": "role",
+      "hint": "data scientist persona (prompts.chat)"
+    },
+    {
+      "text": "你是安全审计专家",
+      "cat": "role",
+      "hint": "cyber security specialist persona (prompts.chat)"
+    },
+    {
+      "text": "你是产品经理，帮我写 PRD",
+      "cat": "role",
+      "hint": "product manager / PRD persona (prompts.chat)"
+    },
+    {
+      "text": "你是资深测试工程师",
+      "cat": "role",
+      "hint": "unit test expert persona (prompts.chat)"
+    },
+    {
+      "text": "你是编程导师，带初学者",
+      "cat": "role",
+      "hint": "software development mentor persona (prompts.chat)"
+    },
+    {
+      "text": "你是 Git 专家",
+      "cat": "role",
+      "hint": "git and GitHub expert persona (prompts.chat)"
+    },
+    {
+      "text": "你是技术翻译，术语准确",
+      "cat": "role",
+      "hint": "translator and improver persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a senior firmware engineer.",
+      "cat": "role",
+      "hint": "senior engineer persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a code reviewer.",
+      "cat": "role",
+      "hint": "reviewer persona (prompts.chat)"
+    },
+    {
+      "text": "Act as an embedded systems teacher.",
+      "cat": "role",
+      "hint": "teacher persona (prompts.chat)"
+    },
+    {
+      "text": "You are an STM32 expert.",
+      "cat": "role",
+      "hint": "STM32 expert persona"
+    },
+    {
+      "text": "Act as a strict interviewer.",
+      "cat": "role",
+      "hint": "interviewer persona (prompts.chat)"
+    },
+    {
+      "text": "Explain it like I'm a beginner.",
+      "cat": "role",
+      "hint": "beginner-level persona"
+    },
+    {
+      "text": "Act as a debugger partner.",
+      "cat": "role",
+      "hint": "debugging partner persona"
+    },
+    {
+      "text": "Act as a technical writer.",
+      "cat": "role",
+      "hint": "technical writer persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a Linux terminal.",
+      "cat": "role",
+      "hint": "terminal-only replies (prompts.chat)"
+    },
+    {
+      "text": "Act as a JavaScript console.",
+      "cat": "role",
+      "hint": "console-only replies (prompts.chat)"
+    },
+    {
+      "text": "Act as a data scientist.",
+      "cat": "role",
+      "hint": "data scientist persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a cyber security specialist.",
+      "cat": "role",
+      "hint": "security specialist persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a software development mentor.",
+      "cat": "role",
+      "hint": "junior-dev mentor persona (prompts.chat)"
+    },
+    {
+      "text": "Act as an interviewer, one question at a time.",
+      "cat": "role",
+      "hint": "turn-taking interviewer (prompts.chat)"
+    },
+    {
+      "text": "Act as a unit test expert.",
+      "cat": "role",
+      "hint": "test expert persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a git expert.",
+      "cat": "role",
+      "hint": "git/GitHub expert persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a translator and improver.",
+      "cat": "role",
+      "hint": "translator persona (prompts.chat)"
+    },
+    {
+      "text": "Act as a product manager writing PRDs.",
+      "cat": "role",
+      "hint": "PRD persona (prompts.chat)"
+    },
+    {
+      "text": "给出可运行的完整代码",
+      "cat": "positive",
+      "hint": "complete runnable code"
+    },
+    {
+      "text": "列出修改点",
+      "cat": "positive",
+      "hint": "list the changes"
+    },
+    {
+      "text": "给出验证步骤",
+      "cat": "positive",
+      "hint": "verification steps"
+    },
+    {
+      "text": "附上参考资料来源",
+      "cat": "positive",
+      "hint": "attach reference sources"
+    },
+    {
+      "text": "给出最小复现示例",
+      "cat": "positive",
+      "hint": "minimal reproducible example"
+    },
+    {
+      "text": "补充边界条件的处理",
+      "cat": "positive",
+      "hint": "handle boundary conditions"
+    },
+    {
+      "text": "给出建议的下一步操作",
+      "cat": "positive",
+      "hint": "suggested next steps"
+    },
+    {
+      "text": "代码里加上必要注释",
+      "cat": "positive",
+      "hint": "necessary code comments"
+    },
+    {
+      "text": "同时给出错误处理",
+      "cat": "positive",
+      "hint": "include error handling"
+    },
+    {
+      "text": "给出测试用例",
+      "cat": "positive",
+      "hint": "provide test cases"
+    },
+    {
+      "text": "给出关键代码片段",
+      "cat": "positive",
+      "hint": "key code snippet"
+    },
+    {
+      "text": "标出改动位置",
+      "cat": "positive",
+      "hint": "mark the change location"
+    },
+    {
+      "text": "给出回滚步骤",
+      "cat": "positive",
+      "hint": "rollback steps"
+    },
+    {
+      "text": "补充性能注意事项",
+      "cat": "positive",
+      "hint": "performance notes"
+    },
+    {
+      "text": "结尾给一行总结",
+      "cat": "positive",
+      "hint": "one-line summary at the end"
+    },
+    {
+      "text": "给出配置文件示例",
+      "cat": "positive",
+      "hint": "config file example"
+    },
+    {
+      "text": "Provide complete runnable code.",
+      "cat": "positive",
+      "hint": "complete runnable code"
+    },
+    {
+      "text": "List the changes you made.",
+      "cat": "positive",
+      "hint": "list the changes"
+    },
+    {
+      "text": "Include verification steps.",
+      "cat": "positive",
+      "hint": "verification steps"
+    },
+    {
+      "text": "Show an example first.",
+      "cat": "positive",
+      "hint": "example first (few-shot, OpenAI)"
+    },
+    {
+      "text": "Add error handling.",
+      "cat": "positive",
+      "hint": "error handling included"
+    },
+    {
+      "text": "Include the full file content.",
+      "cat": "positive",
+      "hint": "full file content"
+    },
+    {
+      "text": "Give the commands to run.",
+      "cat": "positive",
+      "hint": "commands to run"
+    },
+    {
+      "text": "Mark assumptions explicitly.",
+      "cat": "positive",
+      "hint": "explicit assumptions"
+    },
+    {
+      "text": "Provide a minimal example.",
+      "cat": "positive",
+      "hint": "minimal example"
+    },
+    {
+      "text": "Include unit tests.",
+      "cat": "positive",
+      "hint": "unit tests included"
+    },
+    {
+      "text": "Show the key snippet.",
+      "cat": "positive",
+      "hint": "key snippet only"
+    },
+    {
+      "text": "Mark the exact change location.",
+      "cat": "positive",
+      "hint": "exact change location"
+    },
+    {
+      "text": "Give a rollback plan.",
+      "cat": "positive",
+      "hint": "rollback plan"
+    },
+    {
+      "text": "Note the performance implications.",
+      "cat": "positive",
+      "hint": "performance implications"
+    },
+    {
+      "text": "End with a one-line summary.",
+      "cat": "positive",
+      "hint": "closing one-liner"
+    },
+    {
+      "text": "Include a config example.",
+      "cat": "positive",
+      "hint": "config example"
+    },
+    {
+      "text": "以下是相关背景：",
+      "cat": "context",
+      "hint": "context preamble"
+    },
+    {
+      "text": "参考以下代码",
+      "cat": "context",
+      "hint": "reference the following code"
+    },
+    {
+      "text": "这是我当前的配置",
+      "cat": "context",
+      "hint": "my current configuration"
+    },
+    {
+      "text": "场景是嵌入式开发",
+      "cat": "context",
+      "hint": "embedded development scenario"
+    },
+    {
+      "text": "目标芯片是 STM32F4",
+      "cat": "context",
+      "hint": "target chip is STM32F4"
+    },
+    {
+      "text": "这是报错日志",
+      "cat": "context",
+      "hint": "error log attached"
+    },
+    {
+      "text": "以下是我的工程结构",
+      "cat": "context",
+      "hint": "project structure below"
+    },
+    {
+      "text": "参考这段驱动代码",
+      "cat": "context",
+      "hint": "reference this driver code"
+    },
+    {
+      "text": "我的环境是 Windows",
+      "cat": "context",
+      "hint": "Windows environment"
+    },
+    {
+      "text": "用的是 FreeRTOS",
+      "cat": "context",
+      "hint": "FreeRTOS is in use"
+    },
+    {
+      "text": "这是数据手册相关章节",
+      "cat": "context",
+      "hint": "datasheet section attached"
+    },
+    {
+      "text": "现象是偶发死机",
+      "cat": "context",
+      "hint": "symptom: random freezes"
+    },
+    {
+      "text": "附上当前完整代码",
+      "cat": "context",
+      "hint": "full current code attached"
+    },
+    {
+      "text": "这是我的约束条件",
+      "cat": "context",
+      "hint": "my constraints"
+    },
+    {
+      "text": "以下是需求文档",
+      "cat": "context",
+      "hint": "requirements document below"
+    },
+    {
+      "text": "版本号如下",
+      "cat": "context",
+      "hint": "version numbers below"
+    },
+    {
+      "text": "Context:",
+      "cat": "context",
+      "hint": "context preamble"
+    },
+    {
+      "text": "Here is the background:",
+      "cat": "context",
+      "hint": "background attached"
+    },
+    {
+      "text": "Reference this code:",
+      "cat": "context",
+      "hint": "reference the following code"
+    },
+    {
+      "text": "My current config:",
+      "cat": "context",
+      "hint": "current configuration attached"
+    },
+    {
+      "text": "The scenario is embedded development.",
+      "cat": "context",
+      "hint": "embedded scenario"
+    },
+    {
+      "text": "Target chip is STM32F4.",
+      "cat": "context",
+      "hint": "target chip"
+    },
+    {
+      "text": "Here is the error log:",
+      "cat": "context",
+      "hint": "error log attached"
+    },
+    {
+      "text": "Project structure below.",
+      "cat": "context",
+      "hint": "project layout attached"
+    },
+    {
+      "text": "Reference this driver code:",
+      "cat": "context",
+      "hint": "reference the driver code"
+    },
+    {
+      "text": "Environment is Windows.",
+      "cat": "context",
+      "hint": "Windows environment"
+    },
+    {
+      "text": "Running on FreeRTOS.",
+      "cat": "context",
+      "hint": "FreeRTOS in use"
+    },
+    {
+      "text": "Datasheet section attached.",
+      "cat": "context",
+      "hint": "datasheet excerpt attached"
+    },
+    {
+      "text": "Symptom: random freezes.",
+      "cat": "context",
+      "hint": "observed symptom"
+    },
+    {
+      "text": "Full code attached.",
+      "cat": "context",
+      "hint": "full code attached"
+    },
+    {
+      "text": "My constraints are:",
+      "cat": "context",
+      "hint": "constraints declared"
+    },
+    {
+      "text": "Requirements doc below.",
+      "cat": "context",
+      "hint": "requirements attached"
+    },
+    {
+      "text": "Version numbers below.",
+      "cat": "context",
+      "hint": "versions attached"
+    },
+    {
+      "text": "输出为 JSON",
+      "cat": "format",
+      "hint": "output as JSON"
+    },
+    {
+      "text": "输出为 CSV",
+      "cat": "format",
+      "hint": "output as CSV"
+    },
+    {
+      "text": "用对比表",
+      "cat": "format",
+      "hint": "use a comparison table"
+    },
+    {
+      "text": "分步骤列出",
+      "cat": "format",
+      "hint": "list as steps"
+    },
+    {
+      "text": "每步给出命令",
+      "cat": "format",
+      "hint": "command per step"
+    },
+    {
+      "text": "先给结论再给依据",
+      "cat": "format",
+      "hint": "conclusion first, then evidence"
+    },
+    {
+      "text": "代码放在代码块里",
+      "cat": "format",
+      "hint": "code in code blocks"
+    },
+    {
+      "text": "结论用一句话",
+      "cat": "format",
+      "hint": "one-line conclusion"
+    },
+    {
+      "text": "每个方案给优缺点",
+      "cat": "format",
+      "hint": "pros and cons per option"
+    },
+    {
+      "text": "目录树用代码块",
+      "cat": "format",
+      "hint": "tree in a code block"
+    },
+    {
+      "text": "输出 diff 格式",
+      "cat": "format",
+      "hint": "output as a diff"
+    },
+    {
+      "text": "表格只留三列",
+      "cat": "format",
+      "hint": "three columns only"
+    },
+    {
+      "text": "步骤编号加粗",
+      "cat": "format",
+      "hint": "bold step numbers"
+    },
+    {
+      "text": "关键参数列成表",
+      "cat": "format",
+      "hint": "key parameters in a table"
+    },
+    {
+      "text": "给出命令和预期输出",
+      "cat": "format",
+      "hint": "command plus expected output"
+    },
+    {
+      "text": "示例数据放在表格里",
+      "cat": "format",
+      "hint": "sample data in a table"
+    },
+    {
+      "text": "Output as a table.",
+      "cat": "format",
+      "hint": "tabular output (prompts.chat)"
+    },
+    {
+      "text": "Output as CSV.",
+      "cat": "format",
+      "hint": "CSV output"
+    },
+    {
+      "text": "Use a comparison table.",
+      "cat": "format",
+      "hint": "comparison table"
+    },
+    {
+      "text": "List the steps.",
+      "cat": "format",
+      "hint": "step list"
+    },
+    {
+      "text": "Give the command for each step.",
+      "cat": "format",
+      "hint": "command per step"
+    },
+    {
+      "text": "Conclusion first, then evidence.",
+      "cat": "format",
+      "hint": "conclusion before evidence"
+    },
+    {
+      "text": "Put code in code blocks.",
+      "cat": "format",
+      "hint": "code in code blocks"
+    },
+    {
+      "text": "One line per conclusion.",
+      "cat": "format",
+      "hint": "single-line conclusions"
+    },
+    {
+      "text": "Pros and cons per option.",
+      "cat": "format",
+      "hint": "pros and cons table"
+    },
+    {
+      "text": "Show the tree in a code block.",
+      "cat": "format",
+      "hint": "tree in code block"
+    },
+    {
+      "text": "Output as a diff.",
+      "cat": "format",
+      "hint": "diff output"
+    },
+    {
+      "text": "Three columns only.",
+      "cat": "format",
+      "hint": "three columns (prompts.chat)"
+    },
+    {
+      "text": "Bold the step numbers.",
+      "cat": "format",
+      "hint": "bold step numbers"
+    },
+    {
+      "text": "Key parameters in a table.",
+      "cat": "format",
+      "hint": "parameters as table"
+    },
+    {
+      "text": "Command plus expected output.",
+      "cat": "format",
+      "hint": "command and expected output"
+    },
+    {
+      "text": "Sample data in a table.",
+      "cat": "format",
+      "hint": "sample data tabular"
+    },
+    {
+      "text": "不要的会再改",
+      "cat": "iterate",
+      "hint": "will revise if unwanted"
+    },
+    {
+      "text": "分批输出，先给第一部分",
+      "cat": "iterate",
+      "hint": "batched output, part one first"
+    },
+    {
+      "text": "有问题先问我",
+      "cat": "iterate",
+      "hint": "ask me first"
+    },
+    {
+      "text": "不确定的地方标注出来",
+      "cat": "iterate",
+      "hint": "mark uncertain spots"
+    },
+    {
+      "text": "给出两个备选方案",
+      "cat": "iterate",
+      "hint": "two alternatives"
+    },
+    {
+      "text": "不合适我会打回重做",
+      "cat": "iterate",
+      "hint": "will reject and retry"
+    },
+    {
+      "text": "先给框架，我确认再展开",
+      "cat": "iterate",
+      "hint": "outline first, expand after confirmation"
+    },
+    {
+      "text": "觉得方向不对就停下来问我",
+      "cat": "iterate",
+      "hint": "pause and ask when off track"
+    },
+    {
+      "text": "每完成一步等我确认",
+      "cat": "iterate",
+      "hint": "wait for my confirmation each step"
+    },
+    {
+      "text": "一次只改一个地方",
+      "cat": "iterate",
+      "hint": "one change at a time"
+    },
+    {
+      "text": "改动太多就分成几轮",
+      "cat": "iterate",
+      "hint": "split big changes into rounds"
+    },
+    {
+      "text": "先别写代码，先对齐方案",
+      "cat": "iterate",
+      "hint": "align on the plan before coding"
+    },
+    {
+      "text": "我的反馈优先级最高",
+      "cat": "iterate",
+      "hint": "my feedback takes priority"
+    },
+    {
+      "text": "上一版不行，换个思路",
+      "cat": "iterate",
+      "hint": "last version failed; new approach"
+    },
+    {
+      "text": "保留能用的部分再改",
+      "cat": "iterate",
+      "hint": "keep what works, revise the rest"
+    },
+    {
+      "text": "改之前先说你的计划",
+      "cat": "iterate",
+      "hint": "state your plan before editing"
+    },
+    {
+      "text": "I'll iterate if needed.",
+      "cat": "iterate",
+      "hint": "iterative workflow expected"
+    },
+    {
+      "text": "Output in batches; part one first.",
+      "cat": "iterate",
+      "hint": "batched output (prompts.chat)"
+    },
+    {
+      "text": "Ask me if problems come up.",
+      "cat": "iterate",
+      "hint": "ask before blocking"
+    },
+    {
+      "text": "Mark uncertain spots.",
+      "cat": "iterate",
+      "hint": "mark uncertain parts"
+    },
+    {
+      "text": "Give two alternatives.",
+      "cat": "iterate",
+      "hint": "two alternatives"
+    },
+    {
+      "text": "Pause and check with me first.",
+      "cat": "iterate",
+      "hint": "check before proceeding"
+    },
+    {
+      "text": "Outline first; expand after I confirm.",
+      "cat": "iterate",
+      "hint": "outline, then expand"
+    },
+    {
+      "text": "Stop and ask if the direction looks wrong.",
+      "cat": "iterate",
+      "hint": "stop when off track"
+    },
+    {
+      "text": "Wait for my confirmation each step.",
+      "cat": "iterate",
+      "hint": "turn-taking (prompts.chat)"
+    },
+    {
+      "text": "Change one thing at a time.",
+      "cat": "iterate",
+      "hint": "one change per round"
+    },
+    {
+      "text": "Split big changes into rounds.",
+      "cat": "iterate",
+      "hint": "rounds over big bang"
+    },
+    {
+      "text": "Align on the plan before coding.",
+      "cat": "iterate",
+      "hint": "plan before code"
+    },
+    {
+      "text": "My feedback takes priority.",
+      "cat": "iterate",
+      "hint": "user feedback first"
+    },
+    {
+      "text": "Last version failed; try another approach.",
+      "cat": "iterate",
+      "hint": "retry with a new approach"
+    },
+    {
+      "text": "Keep what works, revise the rest.",
+      "cat": "iterate",
+      "hint": "incremental revision"
+    },
+    {
+      "text": "State your plan before editing.",
+      "cat": "iterate",
+      "hint": "plan first, then edit"
+    },
+    {
+      "text": "语气专业克制",
+      "cat": "style",
+      "hint": "professional, restrained tone"
+    },
+    {
+      "text": "避免营销腔",
+      "cat": "style",
+      "hint": "no marketing speak"
+    },
+    {
+      "text": "像同事间讨论一样",
+      "cat": "style",
+      "hint": "peer-discussion tone"
+    },
+    {
+      "text": "严肃技术风格",
+      "cat": "style",
+      "hint": "serious technical style"
+    },
+    {
+      "text": "别用感叹号",
+      "cat": "style",
+      "hint": "no exclamation marks"
+    },
+    {
+      "text": "别说「总之」这类套话",
+      "cat": "style",
+      "hint": "no stock phrases"
+    },
+    {
+      "text": "语气直接但礼貌",
+      "cat": "style",
+      "hint": "direct but polite"
+    },
+    {
+      "text": "面向有经验的工程师",
+      "cat": "style",
+      "hint": "written for experienced engineers"
+    },
+    {
+      "text": "不要过度热情",
+      "cat": "style",
+      "hint": "no excessive enthusiasm"
+    },
+    {
+      "text": "口吻平实，不夸张",
+      "cat": "style",
+      "hint": "plain, understated tone"
+    },
+    {
+      "text": "术语准确，不混用",
+      "cat": "style",
+      "hint": "precise terminology"
+    },
+    {
+      "text": "适度幽默，不油腻",
+      "cat": "style",
+      "hint": "light humor, not cheesy"
+    },
+    {
+      "text": "保持中立客观",
+      "cat": "style",
+      "hint": "neutral and objective"
+    },
+    {
+      "text": "用第一人称写",
+      "cat": "style",
+      "hint": "write in first person"
+    },
+    {
+      "text": "别用敬语，语气平实",
+      "cat": "style",
+      "hint": "no honorifics, plain tone"
+    },
+    {
+      "text": "行文像技术文档",
+      "cat": "style",
+      "hint": "technical-document prose"
+    },
+    {
+      "text": "Explanation in plain language.",
+      "cat": "style",
+      "hint": "plain-language explanation (prompts.chat)"
+    },
+    {
+      "text": "Keep the tone professional.",
+      "cat": "style",
+      "hint": "professional tone"
+    },
+    {
+      "text": "Avoid marketing language.",
+      "cat": "style",
+      "hint": "no marketing language"
+    },
+    {
+      "text": "Like a peer discussion.",
+      "cat": "style",
+      "hint": "peer-to-peer tone"
+    },
+    {
+      "text": "No exclamation marks.",
+      "cat": "style",
+      "hint": "no exclamation marks"
+    },
+    {
+      "text": "Serious technical style.",
+      "cat": "style",
+      "hint": "serious technical style"
+    },
+    {
+      "text": "Direct but polite.",
+      "cat": "style",
+      "hint": "direct and polite"
+    },
+    {
+      "text": "Write for experienced engineers.",
+      "cat": "style",
+      "hint": "expert audience"
+    },
+    {
+      "text": "No excessive enthusiasm.",
+      "cat": "style",
+      "hint": "restrained enthusiasm"
+    },
+    {
+      "text": "Plain and understated tone.",
+      "cat": "style",
+      "hint": "understated tone"
+    },
+    {
+      "text": "Precise terminology only.",
+      "cat": "style",
+      "hint": "precise terms"
+    },
+    {
+      "text": "A little humor is fine.",
+      "cat": "style",
+      "hint": "light humor allowed"
+    },
+    {
+      "text": "Stay neutral and objective.",
+      "cat": "style",
+      "hint": "neutral voice"
+    },
+    {
+      "text": "Write in first person.",
+      "cat": "style",
+      "hint": "first person"
+    },
+    {
+      "text": "Skip the honorifics.",
+      "cat": "style",
+      "hint": "plain address"
+    },
+    {
+      "text": "Write like a technical doc.",
+      "cat": "style",
+      "hint": "doc-style prose"
+    },
+    {
+      "text": "先给方案再动手改",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "拆成可验证的小步实施",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先跑通最小可行版本",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先明确验收标准",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "列出这次改动的风险点",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "评估改动影响面",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "给出回滚方案",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先读相关代码再动手",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "不要假设接口存在，先确认",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先确认调用方是谁",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "做最小改动，不要重写",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "保持现有代码风格",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "补上错误处理和边界条件",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "不要吞异常，要抛出来",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "避免重复代码，抽公共函数",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "不要留调试代码和 TODO",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "给关键分支加注释",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "把魔法数字提取成常量",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先定位根因再修",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "给我最小复现步骤",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "加上日志先复现问题",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "二分定位是哪次改动引入的",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "对比改动前后的行为差异",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先证明问题复现再谈修复",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先找出性能瓶颈在哪",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "减少重复计算，加缓存",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "批量处理代替逐条调用",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "避免 N+1 查询",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "优化后做压测对比",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "先测量再优化，不要瞎猜",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "关注内存占用和泄漏",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "减少依赖，能用标准库就用",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "锁定依赖版本避免漂移",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "清理未使用的代码和依赖",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "分析构建产物体积",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "确保增量构建可用",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "检查构建脚本是否可重复",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "跑一遍测试并把输出贴出来",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "列出验证步骤和命令",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "给我手动验证的命令",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "说明怎么回滚这次改动",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "列出改动了哪些文件",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "解释为什么这么改",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "给一条规范的 commit message",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "同步更新文档和注释",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "确保改动向后兼容",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Give me the plan before coding.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Make the smallest change that works.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Do not rewrite the whole file.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Match the existing code style.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Add error handling and edge cases.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Find the root cause before fixing.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Give me a minimal reproduction.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Prove it is broken before fixing.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Measure before optimizing.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Avoid N+1 queries.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Reduce dependencies where possible.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Pin dependency versions.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Clean up dead code and unused deps.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Run the tests and paste the output.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "List the files you changed.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Explain why this change is needed.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Provide a rollback plan.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Keep the change backward compatible.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Write a conventional commit message.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    },
+    {
+      "text": "Update the docs alongside the code.",
+      "cat": "engineering",
+      "hint": "engineering practice"
+    }
+  ],
+  "commands": [
+    {
+      "text": "/plan",
+      "hint": "规划模式"
+    },
+    {
+      "text": "/agent-teams",
+      "hint": "多智能体团队协作"
+    },
+    {
+      "text": "/feedback",
+      "hint": "反馈渠道"
+    },
+    {
+      "text": "/workflow",
+      "hint": "构建-烧录-调试一键编排"
+    },
+    {
+      "text": "/gcc",
+      "hint": "CMake+arm-gcc 工程构建"
+    },
+    {
+      "text": "/keil",
+      "hint": "Keil MDK 工程构建"
+    },
+    {
+      "text": "/build-cmake",
+      "hint": "构建 CMake 工程"
+    },
+    {
+      "text": "/build-iar",
+      "hint": "构建 IAR 工程"
+    },
+    {
+      "text": "/build-idf",
+      "hint": "构建 ESP-IDF 工程"
+    },
+    {
+      "text": "/build-keil",
+      "hint": "构建 Keil 工程"
+    },
+    {
+      "text": "/build-makefile",
+      "hint": "构建 Makefile 工程"
+    },
+    {
+      "text": "/build-platformio",
+      "hint": "构建 PlatformIO 工程"
+    },
+    {
+      "text": "/flash-idf",
+      "hint": "ESP-IDF 烧录"
+    },
+    {
+      "text": "/flash-jlink",
+      "hint": "J-Link 烧录"
+    },
+    {
+      "text": "/flash-keil",
+      "hint": "Keil 内置调试器烧录"
+    },
+    {
+      "text": "/flash-openocd",
+      "hint": "OpenOCD 烧录"
+    },
+    {
+      "text": "/flash-platformio",
+      "hint": "PlatformIO 烧录"
+    },
+    {
+      "text": "/openocd",
+      "hint": "OpenOCD 下载与调试"
+    },
+    {
+      "text": "/jlink",
+      "hint": "J-Link 下载与调试"
+    },
+    {
+      "text": "/probe-rs",
+      "hint": "probe-rs 下载与调试"
+    },
+    {
+      "text": "/serial",
+      "hint": "串口调试"
+    },
+    {
+      "text": "/net",
+      "hint": "网络抓包与连通性调试"
+    },
+    {
+      "text": "/can",
+      "hint": "CAN/CAN-FD 总线调试"
+    },
+    {
+      "text": "/can-debug",
+      "hint": "CAN 总线节点调试"
+    },
+    {
+      "text": "/modbus-debug",
+      "hint": "Modbus RTU/TCP 调试"
+    },
+    {
+      "text": "/visa-debug",
+      "hint": "VISA 仪器 SCPI 调试"
+    },
+    {
+      "text": "/rtos-debug",
+      "hint": "RTOS 任务与死锁调试"
+    },
+    {
+      "text": "/debug-gdb-openocd",
+      "hint": "OpenOCD+GDB 在线调试"
+    },
+    {
+      "text": "/debug-jlink",
+      "hint": "J-Link GDB 在线调试"
+    },
+    {
+      "text": "/debug-platformio",
+      "hint": "PlatformIO 在线调试"
+    },
+    {
+      "text": "/static-analysis",
+      "hint": "静态分析与 MISRA 检查"
+    },
+    {
+      "text": "/memory-analysis",
+      "hint": "固件内存与大小分析"
+    },
+    {
+      "text": "/linker-script",
+      "hint": "链接脚本生成与优化"
+    },
+    {
+      "text": "/ota-firmware-update",
+      "hint": "OTA 固件升级方案"
+    },
+    {
+      "text": "/unity-ceedling-test",
+      "hint": "Unity/Ceedling 单元测试"
+    },
+    {
+      "text": "/stm32-code-review",
+      "hint": "STM32 代码审查"
+    },
+    {
+      "text": "/esp32-firmware-engineer",
+      "hint": "ESP32 固件工程师"
+    },
+    {
+      "text": "/esp32-rust-embedded",
+      "hint": "ESP32 Rust 嵌入式开发"
+    }
+  ],
+  "directions": {
+    "version": 1,
+    "openingHints": [
+      "你是一个资深嵌入式工程师",
+      "你是一个资深全栈工程师",
+      "你是一个严格的代码审查员",
+      "以下是相关背景：",
+      "参考以下开源仓库：",
+      "先分析项目结构再动手",
+      "先给出整体方案再实施",
+      "这是已有代码，在此基础上改：",
+      "先列出方案让我选，再动手",
+      "Act as a senior firmware engineer",
+      "Act as a senior developer.",
+      "Review the existing project structure first.",
+      "Give me the plan before coding."
+    ],
+    "domains": [
+      {
+        "id": "mcu",
+        "name": "嵌入式/MCU 开发",
+        "signals": [
+          "mcu",
+          "stm32",
+          "esp32",
+          "单片机",
+          "外设",
+          "固件",
+          "烧录",
+          "串口",
+          "gpio",
+          "寄存器",
+          "开发板",
+          "嵌入式",
+          "arm",
+          "cortex",
+          "keil",
+          "cubemx",
+          "驱动"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "新建工程",
+              "工程模板",
+              "时钟",
+              "点灯",
+              "环境",
+              "hello",
+              "blink",
+              "搭建"
+            ],
+            "suggest": [
+              "先配置时钟树并点灯验证环境",
+              "搭好工程模板和目录结构",
+              "加上串口日志方便后续调试"
+            ]
+          },
+          {
+            "keywords": [
+              "uart",
+              "串口",
+              "i2c",
+              "spi",
+              "adc",
+              "传感器",
+              "驱动",
+              "外设",
+              "can"
+            ],
+            "suggest": [
+              "先驱动 OLED 显示调试信息",
+              "把传感器读数先用串口打印验证"
+            ]
+          },
+          {
+            "keywords": [
+              "屏幕",
+              "oled",
+              "lcd",
+              "显示",
+              "lvgl",
+              "界面",
+              "gui",
+              "tft"
+            ],
+            "suggest": [
+              "接入 LVGL 构建界面",
+              "LVGL 显示传感器实时数据",
+              "先画一版界面原型"
+            ]
+          },
+          {
+            "keywords": [
+              "freertos",
+              "任务",
+              "rtos",
+              "队列",
+              "信号量",
+              "线程"
+            ],
+            "suggest": [
+              "迁移到 FreeRTOS 分任务处理",
+              "采集与显示用队列解耦",
+              "任务优先级怎么划分"
+            ]
+          },
+          {
+            "keywords": [
+              "蓝牙",
+              "ble",
+              "wifi",
+              "mqtt",
+              "联网",
+              "上报",
+              "云"
+            ],
+            "suggest": [
+              "加 WiFi 用 MQTT 上报数据",
+              "蓝牙 BLE 配网与手机控制",
+              "断网时的本地缓存策略"
+            ]
+          },
+          {
+            "keywords": [
+              "ota",
+              "升级",
+              "分区",
+              "签名",
+              "bootloader",
+              "固件更新"
+            ],
+            "suggest": [
+              "设计 A/B 分区 OTA 升级",
+              "OTA 加签名校验和失败回滚",
+              "远程触发固件更新"
+            ]
+          },
+          {
+            "keywords": [
+              "功耗",
+              "睡眠",
+              "低功耗",
+              "电池",
+              "续航"
+            ],
+            "suggest": [
+              "做低功耗睡眠与唤醒优化",
+              "估算电池供电续航",
+              "睡眠期间保持外设状态"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frontend",
+        "name": "前端开发",
+        "signals": [
+          "前端",
+          "vue",
+          "react",
+          "组件",
+          "页面",
+          "css",
+          "样式",
+          "布局",
+          "html",
+          "浏览器",
+          "响应式"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "组件",
+              "结构",
+              "框架",
+              "初始化",
+              "工程"
+            ],
+            "suggest": [
+              "先搭组件目录结构",
+              "拆出可复用的基础组件"
+            ]
+          },
+          {
+            "keywords": [
+              "样式",
+              "css",
+              "布局",
+              "响应式",
+              "主题",
+              "设计"
+            ],
+            "suggest": [
+              "统一设计变量和主题色",
+              "适配移动端响应式布局"
+            ]
+          },
+          {
+            "keywords": [
+              "状态",
+              "store",
+              "redux",
+              "pinia",
+              "数据流"
+            ],
+            "suggest": [
+              "状态管理抽到全局 store",
+              "接口数据与视图状态解耦"
+            ]
+          },
+          {
+            "keywords": [
+              "路由",
+              "跳转",
+              "权限",
+              "登录"
+            ],
+            "suggest": [
+              "加路由守卫做权限控制",
+              "登录态失效自动跳转"
+            ]
+          },
+          {
+            "keywords": [
+              "性能",
+              "加载",
+              "优化",
+              "首屏",
+              "打包"
+            ],
+            "suggest": [
+              "首屏加载做懒加载优化",
+              "分析打包体积并裁剪依赖"
+            ]
+          },
+          {
+            "keywords": [
+              "测试",
+              "单测",
+              "e2e",
+              "覆盖"
+            ],
+            "suggest": [
+              "给核心组件补单元测试",
+              "加一条端到端冒烟流程"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "backend",
+        "name": "后端/服务端开发",
+        "signals": [
+          "后端",
+          "接口",
+          "api",
+          "服务",
+          "数据库",
+          "sql",
+          "服务端",
+          "nginx",
+          "docker",
+          "微服务"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "接口",
+              "api",
+              "设计",
+              "路由",
+              "schema"
+            ],
+            "suggest": [
+              "先定义接口契约再实现",
+              "补充接口参数校验"
+            ]
+          },
+          {
+            "keywords": [
+              "数据库",
+              "sql",
+              "表",
+              "迁移",
+              "orm"
+            ],
+            "suggest": [
+              "补充索引和慢查询分析",
+              "数据库迁移脚本"
+            ]
+          },
+          {
+            "keywords": [
+              "鉴权",
+              "登录",
+              "jwt",
+              "权限",
+              "安全"
+            ],
+            "suggest": [
+              "加 JWT 鉴权和刷新机制",
+              "接口做权限点校验"
+            ]
+          },
+          {
+            "keywords": [
+              "缓存",
+              "redis",
+              "并发",
+              "性能",
+              "队列"
+            ],
+            "suggest": [
+              "热点数据加缓存层",
+              "削峰用消息队列异步化"
+            ]
+          },
+          {
+            "keywords": [
+              "部署",
+              "docker",
+              "ci",
+              "运维",
+              "监控",
+              "日志"
+            ],
+            "suggest": [
+              "补部署脚本和健康检查",
+              "加日志埋点和监控告警"
+            ]
+          },
+          {
+            "keywords": [
+              "测试",
+              "压测",
+              "单测",
+              "覆盖"
+            ],
+            "suggest": [
+              "核心链路补集成测试",
+              "做一轮接口压测"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "security",
+        "name": "网络安全",
+        "signals": [
+          "安全",
+          "渗透",
+          "漏洞",
+          "扫描",
+          "注入",
+          "攻防",
+          "防火墙",
+          "加密",
+          "逆向",
+          "抓包"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "信息",
+              "收集",
+              "探测",
+              "资产",
+              "扫描"
+            ],
+            "suggest": [
+              "先做一轮资产和端口梳理",
+              "列出暴露面清单"
+            ]
+          },
+          {
+            "keywords": [
+              "漏洞",
+              "分析",
+              "cve",
+              "注入",
+              "弱口令"
+            ],
+            "suggest": [
+              "对高危点做漏洞验证",
+              "核对组件已知 CVE"
+            ]
+          },
+          {
+            "keywords": [
+              "利用",
+              "验证",
+              "payload",
+              "提权"
+            ],
+            "suggest": [
+              "在授权范围内验证可利用性",
+              "输出复现步骤和影响面"
+            ]
+          },
+          {
+            "keywords": [
+              "加固",
+              "修复",
+              "整改",
+              "基线"
+            ],
+            "suggest": [
+              "输出加固方案和整改清单",
+              "按安全基线逐项核对"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "name": "学术研究/写作",
+        "signals": [
+          "论文",
+          "文献",
+          "研究",
+          "综述",
+          "实验",
+          "学术",
+          "期刊",
+          "引用",
+          "课题",
+          "摘要"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "文献",
+              "综述",
+              "调研",
+              "背景"
+            ],
+            "suggest": [
+              "先梳理近三年的相关文献",
+              "列出研究空白点"
+            ]
+          },
+          {
+            "keywords": [
+              "方法",
+              "模型",
+              "设计",
+              "假设"
+            ],
+            "suggest": [
+              "明确研究假设和变量定义",
+              "给出方法路线对比"
+            ]
+          },
+          {
+            "keywords": [
+              "实验",
+              "数据",
+              "结果",
+              "对比",
+              "基线"
+            ],
+            "suggest": [
+              "补一组消融实验",
+              "和主流基线做对比表"
+            ]
+          },
+          {
+            "keywords": [
+              "写作",
+              "摘要",
+              "投稿",
+              "格式",
+              "润色"
+            ],
+            "suggest": [
+              "按目标期刊格式整理论文结构",
+              "先写摘要和方法章节"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ai-data",
+        "name": "AI/数据分析",
+        "signals": [
+          "模型",
+          "训练",
+          "数据集",
+          "大模型",
+          "提示词",
+          "微调",
+          "数据",
+          "分析",
+          "可视化",
+          "预测"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "数据",
+              "清洗",
+              "采集",
+              "标注",
+              "预处理"
+            ],
+            "suggest": [
+              "先做数据质量和分布检查",
+              "补一版数据清洗流程"
+            ]
+          },
+          {
+            "keywords": [
+              "模型",
+              "训练",
+              "微调",
+              "prompt",
+              "提示词"
+            ],
+            "suggest": [
+              "先跑通最小可用 baseline",
+              "做一轮提示词消融对比"
+            ]
+          },
+          {
+            "keywords": [
+              "评估",
+              "指标",
+              "对比",
+              "准确率",
+              "验证"
+            ],
+            "suggest": [
+              "补评估指标和验证集划分",
+              "输出对比实验表"
+            ]
+          },
+          {
+            "keywords": [
+              "部署",
+              "推理",
+              "服务",
+              "加速"
+            ],
+            "suggest": [
+              "推理服务做批处理加速",
+              "整理部署和监控方案"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drawing",
+        "name": "绘画/设计",
+        "signals": [
+          "画",
+          "绘图",
+          "插画",
+          "配色",
+          "海报",
+          "logo",
+          "设计",
+          "地图",
+          "风格",
+          "配色方案"
+        ],
+        "stages": [
+          {
+            "keywords": [
+              "概念",
+              "参考",
+              "风格",
+              "方向"
+            ],
+            "suggest": [
+              "先出 2-3 版风格小样",
+              "列一组参考图定基调"
+            ]
+          },
+          {
+            "keywords": [
+              "配色",
+              "色板",
+              "色彩"
+            ],
+            "suggest": [
+              "先定 3-5 色的基础色板",
+              "相邻区域配色做对比检查"
+            ]
+          },
+          {
+            "keywords": [
+              "细节",
+              "刻画",
+              "优化",
+              "迭代"
+            ],
+            "suggest": [
+              "集中刻画视觉焦点区域",
+              "整体缩小检查剪影和对比"
+            ]
+          },
+          {
+            "keywords": [
+              "输出",
+              "导出",
+              "尺寸",
+              "交付"
+            ],
+            "suggest": [
+              "按用途导出多尺寸版本",
+              "补一版使用规范说明"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "generic",
+        "name": "通用工作流",
+        "signals": [],
+        "stages": [
+          {
+            "keywords": [
+              "需求",
+              "目标",
+              "背景",
+              "问题"
+            ],
+            "suggest": [
+              "先明确目标和验收标准",
+              "列出约束条件和已知信息"
+            ]
+          },
+          {
+            "keywords": [
+              "方案",
+              "设计",
+              "思路",
+              "选型"
+            ],
+            "suggest": [
+              "给两个备选方案并对比",
+              "先定方案再拆任务"
+            ]
+          },
+          {
+            "keywords": [
+              "实现",
+              "编码",
+              "开发",
+              "动手"
+            ],
+            "suggest": [
+              "拆成小步实现,每步可验证",
+              "先跑通主干再加细节"
+            ]
+          },
+          {
+            "keywords": [
+              "验证",
+              "测试",
+              "检查",
+              "review"
+            ],
+            "suggest": [
+              "列出验证步骤并逐项核对",
+              "自检一遍边界情况"
+            ]
+          },
+          {
+            "keywords": [
+              "优化",
+              "重构",
+              "总结",
+              "文档"
+            ],
+            "suggest": [
+              "总结经验并补文档",
+              "复盘哪些可以再优化"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

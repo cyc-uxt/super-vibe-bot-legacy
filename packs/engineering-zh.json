@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "name": "engineering-zh",
+  "description": "工程构建与优化类提示词(中文) — 可直接放进 packs/ 或导入设置页",
+  "dicts": {
+    "constraints": [
+      {
+        "text": "先给方案再动手改",
+        "cat": "engineering"
+      },
+      {
+        "text": "拆成可验证的小步实施",
+        "cat": "engineering"
+      },
+      {
+        "text": "先跑通最小可行版本",
+        "cat": "engineering"
+      },
+      {
+        "text": "先明确验收标准",
+        "cat": "engineering"
+      },
+      {
+        "text": "列出这次改动的风险点",
+        "cat": "engineering"
+      },
+      {
+        "text": "评估改动影响面",
+        "cat": "engineering"
+      },
+      {
+        "text": "给出回滚方案",
+        "cat": "engineering"
+      },
+      {
+        "text": "先读相关代码再动手",
+        "cat": "engineering"
+      },
+      {
+        "text": "不要假设接口存在，先确认",
+        "cat": "engineering"
+      },
+      {
+        "text": "先确认调用方是谁",
+        "cat": "engineering"
+      },
+      {
+        "text": "做最小改动，不要重写",
+        "cat": "engineering"
+      },
+      {
+        "text": "保持现有代码风格",
+        "cat": "engineering"
+      },
+      {
+        "text": "补上错误处理和边界条件",
+        "cat": "engineering"
+      },
+      {
+        "text": "不要吞异常，要抛出来",
+        "cat": "engineering"
+      },
+      {
+        "text": "避免重复代码，抽公共函数",
+        "cat": "engineering"
+      },
+      {
+        "text": "不要留调试代码和 TODO",
+        "cat": "engineering"
+      },
+      {
+        "text": "给关键分支加注释",
+        "cat": "engineering"
+      },
+      {
+        "text": "把魔法数字提取成常量",
+        "cat": "engineering"
+      },
+      {
+        "text": "先定位根因再修",
+        "cat": "engineering"
+      },
+      {
+        "text": "给我最小复现步骤",
+        "cat": "engineering"
+      },
+      {
+        "text": "加上日志先复现问题",
+        "cat": "engineering"
+      },
+      {
+        "text": "二分定位是哪次改动引入的",
+        "cat": "engineering"
+      },
+      {
+        "text": "对比改动前后的行为差异",
+        "cat": "engineering"
+      },
+      {
+        "text": "先证明问题复现再谈修复",
+        "cat": "engineering"
+      },
+      {
+        "text": "先找出性能瓶颈在哪",
+        "cat": "engineering"
+      },
+      {
+        "text": "减少重复计算，加缓存",
+        "cat": "engineering"
+      },
+      {
+        "text": "批量处理代替逐条调用",
+        "cat": "engineering"
+      },
+      {
+        "text": "避免 N+1 查询",
+        "cat": "engineering"
+      },
+      {
+        "text": "优化后做压测对比",
+        "cat": "engineering"
+      },
+      {
+        "text": "先测量再优化，不要瞎猜",
+        "cat": "engineering"
+      },
+      {
+        "text": "关注内存占用和泄漏",
+        "cat": "engineering"
+      },
+      {
+        "text": "减少依赖，能用标准库就用",
+        "cat": "engineering"
+      },
+      {
+        "text": "锁定依赖版本避免漂移",
+        "cat": "engineering"
+      },
+      {
+        "text": "清理未使用的代码和依赖",
+        "cat": "engineering"
+      },
+      {
+        "text": "分析构建产物体积",
+        "cat": "engineering"
+      },
+      {
+        "text": "确保增量构建可用",
+        "cat": "engineering"
+      },
+      {
+        "text": "检查构建脚本是否可重复",
+        "cat": "engineering"
+      },
+      {
+        "text": "跑一遍测试并把输出贴出来",
+        "cat": "engineering"
+      },
+      {
+        "text": "列出验证步骤和命令",
+        "cat": "engineering"
+      },
+      {
+        "text": "给我手动验证的命令",
+        "cat": "engineering"
+      },
+      {
+        "text": "说明怎么回滚这次改动",
+        "cat": "engineering"
+      },
+      {
+        "text": "列出改动了哪些文件",
+        "cat": "engineering"
+      },
+      {
+        "text": "解释为什么这么改",
+        "cat": "engineering"
+      },
+      {
+        "text": "给一条规范的 commit message",
+        "cat": "engineering"
+      },
+      {
+        "text": "同步更新文档和注释",
+        "cat": "engineering"
+      },
+      {
+        "text": "确保改动向后兼容",
+        "cat": "engineering"
+      }
+    ],
+    "nouns": [],
+    "commands": []
+  }
+}

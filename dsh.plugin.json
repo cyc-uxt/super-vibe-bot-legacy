@@ -1,6 +1,6 @@
 {
   "id": "dsh-external/dsh-ghost-completion",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "main": "./src/index.js",
   "description": "输入框幽灵文字补全:Copilot式淡色虚影+TAB循环候选,覆盖工作名词/提示词约束/插件指令三层词库。Ghost-text completion for the DSH composer.",
   "engines": {

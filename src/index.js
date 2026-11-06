@@ -166,7 +166,7 @@ function mergePacks(base, packs) {
 }
 
 /* Test seam: pure helpers for tests/pack.test.mjs (no side effects). */
-export const _internals = { mergePacks, textOf, questionizeToAction, fallbackPolicyOf, buildAttemptRoutes }
+export const _internals = { mergePacks, textOf, questionizeToAction, fallbackPolicyOf, buildAttemptRoutes, parseCandidates, normalizeForCompare }
 
 /* ============================== llm service ============================== */
 
@@ -327,7 +327,11 @@ const PREDICT_SYSTEM_PROMPT = [
   '   禁止用「是不是」「有没有」「会不会」「为什么」「能不能」开头；需要判断时把判断放到句末。',
   '   纯问句只在必须澄清需求时使用，且三条里最多一条。',
   '3. 不要用助手口吻解释知识、给完整答案或下结论。',
-  '4. 你的输出会被【原样追加】在用户已输入内容后面，所以绝不重复、改写、复述用户已打出来的字。',
+  '4. 你的输出会被【原样追加】在用户已输入内容后面。绝不重复、改写、复述用户已打出来的字——',
+  '   即使只改标点、加空格、换同义词，也属于回显，会被丢弃。',
+  '5. 第一条候选必须从草稿最后半句的话题【顺势接下去】，读起来像同一段话，而不是另起一句。',
+  '6. 优先用「架构式推进」的写法：先定目标与边界，再比较方案，再拆分步，最后给验收；',
+  '   一句话点出「下一步该确定什么」，比堆细节更有用。',
   '',
   '【三条候选要覆盖不同方向】',
   '① 定位：缩小范围、分离变量（先注释掉某段、只保留最小复现）。',
@@ -510,6 +514,12 @@ function questionizeToAction(text) {
 }
 
 /* 把模型输出的多行候选清洗成字符串数组 */
+/* 归一化: 去空白/标点/符号后比较。模型回显草稿时常常改个标点或加个空格,
+   直接字符串比较会漏掉 —— 这正是「蓝色重复我已打完的内容」的来源。 */
+function normalizeForCompare(value) {
+  return String(value === undefined || value === null ? '' : value).replace(/[\s\p{P}\p{S}]/gu, '').toLowerCase()
+}
+
 function parseCandidates(raw, prefix) {
   const out = []
   const seen = new Set()
@@ -530,7 +540,12 @@ function parseCandidates(raw, prefix) {
     /* 动作句改写: 句首为疑问词的候选转成动作句, 转不了就丢 */
     text = questionizeToAction(text)
     if (text === '') continue
-    /* 防复述: 与草稿有连续重合就不算"下一句" */
+    /* 防复述 1: 归一化后回显草稿（短草稿尤其容易漏，6 字闸门拦不住） */
+    const normDraft = normalizeForCompare(prefix)
+    const normCand = normalizeForCompare(text)
+    if (normDraft.length >= 2 && normCand.startsWith(normDraft) === true) continue
+    if (normDraft.length >= 2 && normCand.length >= 2 && normDraft.startsWith(normCand) === true) continue
+    /* 防复述 2: 与草稿有连续 6 字重合 */
     if (hasCopiedShingle(text, prefix, 6)) continue
     const key = text.toLowerCase()
     if (seen.has(key)) continue

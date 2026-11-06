@@ -1253,6 +1253,7 @@ window.__ModuleLoader__.load({
       }
 
       function applyLlmResult(at, seq, data) {
+        if (layerOn('llm') !== true) return
         if (seq !== predictSeq) return /* 已被更新的输入作废 */
         if (destroyed || ed === null || ghostEl === null) return
         /* 新鲜度判定: 优先比较"光标前文本"(与所见一致), 偏移仅兜底 */
@@ -1395,6 +1396,7 @@ window.__ModuleLoader__.load({
       }
 
       function schedulePredict(prefix, at, delay, allowEmpty) {
+        if (layerOn('llm') !== true) return
         if (!readModelEnabled()) return
         const empty = typeof prefix !== 'string' || isEffectivelyEmpty(prefix)
         if (empty) {
@@ -1546,7 +1548,7 @@ window.__ModuleLoader__.load({
         if (editorComposing()) { hideNow(); return }  /* IME 组合期间隐藏虚影 */
         if (hostOverlayBusy()) { hideNow(); return }  /* 宿主菜单/弹窗打开时让位 */
         /* 空输入框 + 有回合建议: 即使输入框没聚焦也展示(这是"邀请下一步") */
-        if (readEnabled() && !suppressEscape && !conversationRunning() && isEffectivelyEmpty(editorTextOf())) {
+        if (layerOn('suggest') === true && readEnabled() && !suppressEscape && !conversationRunning() && isEffectivelyEmpty(editorTextOf())) {
           const turnTextIdle = currentTurnText()
           if (turnTextIdle !== null) {
             const startRect = editorStartRect()
@@ -1600,12 +1602,13 @@ window.__ModuleLoader__.load({
         /* 方向层候选排最前 + 飞轮质量重排: 与词库重复的条目由 complete 去重
            时保留方向层的 weight 1, 接受过 personal stats 的条目跨层冒泡 */
         const cands = inlineComplete(customCandidates().concat(sessionDirectionEntries()).concat(inlineApplyQuality(getIndex(), acceptedStore)), before, before.length)
+          .filter((cand) => layerOn(cand.layer) !== false)
         lastCands = cands
         if (cands.length === 0) {
           hideNow()
           lastHints = [] /* 空输入: 没有词库约束 */
           /* 回合结束后的三条建议: 空输入框时以虚影呈现, Tab 接受 / Esc 切换 */
-          if (isEffectivelyEmpty(before) && !conversationRunning()) {
+          if (layerOn('suggest') === true && isEffectivelyEmpty(before) && !conversationRunning()) {
             const turnText = currentTurnText()
             if (turnText !== null) {
               turnGhostAt = at
@@ -2157,6 +2160,7 @@ window.__ModuleLoader__.load({
       }
 
       function fireSuggest() {
+        if (layerOn('suggest') !== true) return
         if (destroyed || ed === null) return
         if (!readModelEnabled()) return
         if (conversationRunning()) return
@@ -2491,6 +2495,21 @@ window.__ModuleLoader__.load({
 
     const LS_ROUTE = NS + '.route.v1'
     const LS_FALLBACK = NS + '.fallback.v1'
+    const LS_LAYERS = NS + '.layers.v1'
+
+    /* 每种词条一个开关。默认值按实测接受率决定: 个人词库/约束/模型开,
+       暖色回合建议(0.8%)、方向轨迹(0%)、斜杠指令(0%) 默认关。 */
+    const LAYER_DEFS = [
+      { key: 'learned', label: '个人词库', hint: '你自己说过、被沉淀下来的词' },
+      { key: 'constraints', label: '约束短语', hint: '提示词条款（如“先给方案再动手”）' },
+      { key: 'nouns', label: '名词术语', hint: '串口调试、LVGL 这类专业名词' },
+      { key: 'custom', label: '外部导入', hint: '设置页导入的词库文件' },
+      { key: 'direction', label: '方向轨迹', hint: '技术栈的“下一站”建议' },
+      { key: 'commands', label: '斜杠指令', hint: '/plan、/gcc 这类命令' },
+      { key: 'llm', label: '模型整句预测', hint: '蓝色整句（消耗 token）' },
+      { key: 'suggest', label: '回合建议', hint: '暖色下一步（消耗 token）' },
+    ]
+    const LAYER_DEFAULTS = { learned: true, constraints: true, nouns: true, custom: true, direction: false, commands: false, llm: true, suggest: false }
 
     /* 设置页选定的 provider/model; 未选则留空走服务端默认路由 */
     function loadRouteConfig() {
@@ -2521,6 +2540,36 @@ window.__ModuleLoader__.load({
 
     function writeFallbackEnabled(on) {
       try { localStorage.setItem(LS_FALLBACK, on ? '1' : '0') } catch (error) { void error }
+    }
+
+    function loadLayerConfig() {
+      const out = Object.assign({}, LAYER_DEFAULTS)
+      try {
+        const raw = localStorage.getItem(LS_LAYERS)
+        if (raw !== null && raw !== '') {
+          const parsed = JSON.parse(raw)
+          if (parsed !== null && typeof parsed === 'object' && Array.isArray(parsed) === false) {
+            for (const def of LAYER_DEFS) {
+              if (typeof parsed[def.key] === 'boolean') out[def.key] = parsed[def.key]
+            }
+          }
+        }
+      } catch (error) {
+        void error
+      }
+      return out
+    }
+
+    let layerConfig = loadLayerConfig()
+
+    function layerOn(key) {
+      return layerConfig[key] !== false
+    }
+
+    function saveLayerConfig(next) {
+      layerConfig = Object.assign({}, LAYER_DEFAULTS, next)
+      try { localStorage.setItem(LS_LAYERS, JSON.stringify(layerConfig)) } catch (error) { void error }
+      window.dispatchEvent(new Event(NS + ':dicts'))
     }
 
     function readModelEnabled() {
@@ -2652,6 +2701,15 @@ window.__ModuleLoader__.load({
       const domains = dicts.directions !== undefined && dicts.directions !== null && Array.isArray(dicts.directions.domains) ? dicts.directions.domains : []
       const learnedKeys = Object.keys(learnedStore)
       const acceptedKeys = Object.keys(acceptedStore)
+      /* 每层实测数据: 展示 / 接受 / 接受率(用于开关旁的决策依据) */
+      const layerStats = {}
+      for (const stat of Object.values(acceptedStore)) {
+        if (stat === null || typeof stat !== 'object') continue
+        const key = typeof stat.layer === 'string' ? stat.layer : 'unknown'
+        const row = layerStats[key] || (layerStats[key] = { shown: 0, accepted: 0 })
+        row.shown += Number(stat.shown) || 0
+        row.accepted += Number(stat.accepted) || 0
+      }
 
       const textOf = (entry) => (typeof entry === 'string' ? entry : (entry !== null && typeof entry === 'object' && typeof entry.text === 'string' ? entry.text : ''))
       const rows = []
@@ -2757,6 +2815,38 @@ window.__ModuleLoader__.load({
         ),
         E('div', { style: { ...muted, marginTop: '2px' } }, routeSel.provider === '' ? '当前: 自动(优先 opencode-go 套餐, 默认 deepseek-v4.1-flash; 不可用会自动回落)' : ('当前: ' + routeSel.provider + ' / ' + (routeSel.model === '' ? '自动' : routeSel.model))),
         E('div', { style: { ...muted, minHeight: '16px' } }, testState),
+
+        E('div', { style: sectionTitle }, '词条类型（每种一个开关）'),
+        LAYER_DEFS.map((def) => {
+          const stat = layerStats[def.key]
+          const rate = stat !== undefined && stat.shown > 0 ? Math.round((stat.accepted / stat.shown) * 100) : null
+          return E('div', { key: def.key, style: rowStyle },
+            E('label', { style: { display: 'flex', gap: '8px', alignItems: 'center', minWidth: '200px' } },
+              E('input', {
+                type: 'checkbox',
+                checked: layerOn(def.key),
+                onChange: (ev) => {
+                  const next = Object.assign({}, layerConfig)
+                  next[def.key] = ev.target.checked
+                  saveLayerConfig(next)
+                  force((n) => n + 1)
+                },
+              }),
+              def.label,
+            ),
+            E('span', { style: { ...muted, flex: 1 } }, def.hint),
+            E('span', { style: { ...muted, minWidth: '150px', textAlign: 'right' } },
+              stat === undefined || stat.shown === 0
+                ? '暂无数据'
+                : ('展示 ' + stat.shown + ' / 接受 ' + stat.accepted + (rate === null ? '' : ' · ' + rate + '%')),
+            ),
+          )
+        }),
+        E('div', { style: { ...muted, marginTop: '4px', lineHeight: '1.6' } },
+          '默认值按实测接受率设定：个人词库(36%)、约束短语(27%)、模型整句(19%) 开启；',
+          E('br'),
+          '回合建议(0.8%)、方向轨迹(0%)、斜杠指令(0%) 默认关闭——它们的模型调用很贵，但几乎没人接受。',
+        ),
 
         E('div', { style: sectionTitle }, '显示优先级'),
         E('div', { style: { ...muted, lineHeight: '1.8' } },

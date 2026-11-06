@@ -1439,6 +1439,7 @@ window.__ModuleLoader__.load({
               context: {
                 sessionId: currentSessionId(),
                 route: routeForRequest(),
+                fallback: readFallbackEnabled() ? 'same-provider' : 'none',
                 hints: lastHints,
                 transcript,
                 recent: sessionTexts.slice(-3),
@@ -2176,6 +2177,7 @@ window.__ModuleLoader__.load({
                 transcript,
                 sessionId: currentSessionId(),
                 route: routeForRequest(),
+                fallback: readFallbackEnabled() ? 'same-provider' : 'none',
               },
             }),
           }).then((resp) => {
@@ -2488,6 +2490,7 @@ window.__ModuleLoader__.load({
     }
 
     const LS_ROUTE = NS + '.route.v1'
+    const LS_FALLBACK = NS + '.fallback.v1'
 
     /* 设置页选定的 provider/model; 未选则留空走服务端默认路由 */
     function loadRouteConfig() {
@@ -2508,6 +2511,16 @@ window.__ModuleLoader__.load({
 
     function saveRouteConfig(next) {
       try { localStorage.setItem(LS_ROUTE, JSON.stringify(next)) } catch (error) { void error }
+    }
+
+    /* 是否允许"同 provider 内换模型重试"。默认关闭: 用户不点头, 绝不多花一分钱。
+       跨 provider 回退在服务端已被永久禁止, 这里只是同 provider 内的模型替换。 */
+    function readFallbackEnabled() {
+      try { return localStorage.getItem(LS_FALLBACK) === '1' } catch (error) { void error; return false }
+    }
+
+    function writeFallbackEnabled(on) {
+      try { localStorage.setItem(LS_FALLBACK, on ? '1' : '0') } catch (error) { void error }
     }
 
     function readModelEnabled() {
@@ -2756,6 +2769,23 @@ window.__ModuleLoader__.load({
           '   词库命中的候选不再单独显示，而是作为「参考约束」喂给模型，由模型统一输出',
           E('br'),
           '4. Placeholder —— 虚影出现时自动隐藏，虚影消失后恢复',
+        ),
+
+        /* 回退开关: 默认关闭。跨 provider 回退在服务端永久禁止。 */
+        E('div', { style: rowStyle },
+          E('label', { style: { display: 'flex', gap: '8px', alignItems: 'center' } },
+            E('input', {
+              type: 'checkbox',
+              checked: readFallbackEnabled(),
+              onChange: (ev) => { writeFallbackEnabled(ev.target.checked); force((n) => n + 1) },
+            }),
+            '允许失败时自动换用同一 provider 内的其它模型',
+          ),
+        ),
+        E('div', { style: { ...muted, marginTop: '2px', lineHeight: '1.6' } },
+          '默认关闭：只调用你选定的那一个模型，失败就不显示预测，绝不会动别的官方通道。',
+          E('br'),
+          '跨 provider 回退已永久禁止（不会自动切到原厂账号/API 计费）。',
         ),
 
         E('div', { style: sectionTitle }, '开关'),

@@ -166,7 +166,7 @@ function mergePacks(base, packs) {
 }
 
 /* Test seam: pure helpers for tests/pack.test.mjs (no side effects). */
-export const _internals = { mergePacks, textOf, questionizeToAction }
+export const _internals = { mergePacks, textOf, questionizeToAction, fallbackPolicyOf, buildAttemptRoutes }
 
 /* ============================== llm service ============================== */
 
@@ -659,6 +659,37 @@ function isBadRoute(route) {
   return true
 }
 
+/* 回退策略(用户可控, 默认最严):
+     'none'          只打选定的那一个路由; 失败就算了, 绝不换 provider/模型
+     'same-provider' 仅当用户显式开启时: 同 provider 内换模型重试
+   跨 provider 回退永远不存在 —— 避免"选了套餐却扣原厂 token"。 */
+function fallbackPolicyOf(context) {
+  if (context === null || context === undefined || typeof context !== 'object') return 'none'
+  return context.fallback === 'same-provider' ? 'same-provider' : 'none'
+}
+
+async function buildAttemptRoutes(llm, picked, override, context) {
+  const primary = override !== null
+    ? { provider: override.provider, model: override.model }
+    : { provider: picked.provider, model: picked.model }
+  const routes = [primary]
+  if (fallbackPolicyOf(context) !== 'same-provider') return routes
+  /* 同 provider 内换模型: 取该 provider 的模型清单, 排除已选的那个 */
+  try {
+    const models = modelIdsOf(await llm.listModels(primary.provider))
+    let added = 0
+    for (const model of models) {
+      if (model === primary.model) continue
+      routes.push({ provider: primary.provider, model })
+      added += 1
+      if (added >= 2) break
+    }
+  } catch (error) {
+    void error
+  }
+  return routes
+}
+
 async function runPredict(prefix, context) {
   resetStalePredictLock()
   /* 新输入优先: 取消在途请求再发新的。单飞锁 + 高延迟会把后续请求全部挡掉,
@@ -675,15 +706,11 @@ async function runPredict(prefix, context) {
   const timer = setTimeout(() => { try { controller.abort() } catch (error) { void error } }, PREDICT_TIMEOUT_MS)
   try {
     const picked = await pickRoute(llm)
-    const routes = []
     const override = routeFromContext(context)
-    if (override !== null) routes.push(override)
-    routes.push({ provider: picked.provider, model: picked.model })
-    if (Array.isArray(picked.alternatives)) {
-      for (const alt of picked.alternatives.slice(0, 2)) routes.push({ provider: alt.provider, model: alt.model })
-    }
+    /* 默认只打一个路由; 只有用户显式开启同 provider 回退才会扩展 */
+    const routes = await buildAttemptRoutes(llm, picked, override, context)
     const messages = [{ role: 'user', content: [{ type: 'text', text: buildPredictUserPrompt(prefix, context) }] }]
-    /* 跳过近期实测不可用的路由(若全被跳过就退回原列表) */
+    /* 跳过近期实测不可用的路由(绝不因此绕到别的 provider) */
     const healthyRoutes = routes.filter((route) => !isBadRoute(route))
     const attemptRoutes = healthyRoutes.length > 0 ? healthyRoutes : routes
     const attempts = []
@@ -822,10 +849,8 @@ async function runSuggest(context) {
   const timer = setTimeout(() => { try { controller.abort() } catch (error) { void error } }, PREDICT_TIMEOUT_MS)
   try {
     const picked = await pickRoute(llm)
-    const routes = []
     const override = routeFromContext(context)
-    if (override !== null) routes.push(override)
-    routes.push({ provider: picked.provider, model: picked.model })
+    const routes = await buildAttemptRoutes(llm, picked, override, context)
     const healthy = routes.filter((route) => !isBadRoute(route))
     const attemptRoutes = healthy.length > 0 ? healthy : routes
     const messages = [{ role: 'user', content: [{ type: 'text', text: buildSuggestUserPrompt(context) }] }]

@@ -1,6 +1,6 @@
 {
   "name": "dsh-ghost-completion",
-  "version": "0.1.0",
+  "version": "0.7.0",
   "description": "DSH Web GUI plugin: Copilot-style ghost-text completion for the chat composer — pale inline suggestion plus TAB accept / cycle, driven by a three-layer dictionary (work nouns / prompt constraints / plugin commands) with personal learned tokens. | 输入框幽灵文字补全：淡色虚影 + TAB 接受/循环候选，覆盖工作名词/提示词约束/插件指令三层词库。",
   "type": "module",
   "main": "src/index.js",

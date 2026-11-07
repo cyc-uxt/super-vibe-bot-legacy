@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>dsh-ghost-completion 架构</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1400px; background: #0d1016; color: #e6edf3;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    padding: 26px 30px 34px;
+  }
+  h1 { font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+  h1 span { color: #7d8590; font-weight: 400; font-size: 14px; margin-left: 10px; }
+  .meta { display: flex; gap: 10px; margin: 12px 0 20px; flex-wrap: wrap; }
+  .chip {
+    font-size: 12px; padding: 5px 11px; border-radius: 999px;
+    background: #161b22; border: 1px solid #262d38; color: #9aa4b2;
+  }
+  .chip b { color: #e6edf3; font-weight: 600; }
+  .band { display: flex; gap: 12px; align-items: stretch; }
+  .tag {
+    width: 96px; flex: none; display: flex; flex-direction: column; justify-content: center;
+    align-items: center; border-radius: 8px; font-size: 12px; font-weight: 700; letter-spacing: .5px;
+  }
+  .tag small { font-weight: 400; font-size: 10px; opacity: .75; margin-top: 3px; }
+  .l4 .tag { background: #1f2a37; color: #79c0ff; border: 1px solid #2d4a6b; }
+  .l3 .tag { background: #1c2a24; color: #7ee787; border: 1px solid #2c5340; }
+  .l2 .tag { background: #2b2436; color: #d2a8ff; border: 1px solid #4b3a68; }
+  .l1 .tag { background: #2e2a1c; color: #e3b341; border: 1px solid #574a26; }
+  .l0 .tag { background: #2a2226; color: #ffa198; border: 1px solid #5c3a38; }
+  .band .body { flex: 1; display: flex; gap: 10px; }
+  .box {
+    flex: 1; background: #12161d; border: 1px solid #232a35; border-radius: 9px;
+    padding: 10px 12px; min-height: 74px;
+  }
+  .box h3 { font-size: 12.5px; color: #e6edf3; margin-bottom: 6px; font-weight: 600; }
+  .box p { font-size: 11px; line-height: 1.62; color: #8b949e; }
+  .box code { color: #a5d6ff; font-family: Consolas, monospace; font-size: 10.5px; }
+  .wide { flex: 2.1; }
+  .arrow { text-align: center; color: #303a49; font-size: 13px; line-height: 26px; }
+  .arrow span { font-size: 10.5px; color: #5b6472; margin-left: 8px; letter-spacing: .3px; }
+  .flow {
+    margin-top: 20px; background: #10141a; border: 1px solid #222a34; border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .flow h2 { font-size: 13px; margin-bottom: 10px; color: #e6edf3; font-weight: 600; }
+  .steps { display: flex; gap: 7px; align-items: center; }
+  .step {
+    flex: 1; background: #151b24; border: 1px solid #242d39; border-radius: 7px;
+    padding: 8px 9px; font-size: 10.5px; line-height: 1.55; color: #9aa4b2;
+  }
+  .step b { display: block; color: #e6edf3; font-size: 11px; margin-bottom: 3px; font-weight: 600; }
+  .sep { color: #3d4757; font-size: 12px; flex: none; }
+  .note { margin-top: 14px; font-size: 11px; color: #6e7681; line-height: 1.7; }
+  .note b { color: #9aa4b2; }
+</style>
+</head>
+<body>
+  <h1>dsh-ghost-completion <span>v0.8.0 · 输入框幽灵补全插件 · 五层架构</span></h1>
+  <div class="meta">
+    <div class="chip">源码 <b>4258 行</b> / 205.8 KB</div>
+    <div class="chip">文件 <b>22 个</b></div>
+    <div class="chip">词库 <b>208 名词 · 389 约束 · 38 指令</b></div>
+    <div class="chip">测试 <b>68 项</b></div>
+    <div class="chip">无构建步骤 <b>纯 ESM</b></div>
+  </div>
+
+  <div class="band l4">
+    <div class="tag">L4<small>用户可见</small></div>
+    <div class="body">
+      <div class="box"><h3>蓝色虚影</h3><p>词库命中（即时）<br>模型整句（~3s 接管）<br>行尾锚点定位</p></div>
+      <div class="box"><h3>暖色虚影</h3><p>回合结束后 3 条<br>Tab 接受 / Esc 切换<br>默认关闭（接受率 0.8%）</p></div>
+      <div class="box"><h3>设置卡片</h3><p>快捷键+冲突检测<br>模型与路由<br>词库 / 分层开关 / 监控</p></div>
+      <div class="box"><h3>诊断</h3><p><code>__ghostCompletion.dump()</code><br><code>/api/health</code> · <code>/api/metrics</code></p></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼<span>React 渲染 · DOM 事件</span></div>
+
+  <div class="band l3">
+    <div class="tag">L3<small>浏览器半</small></div>
+    <div class="body">
+      <div class="box wide"><h3>client.js · 2823 行</h3><p>
+        <b>文本模型</b> <code>buildTextModel</code>：文本/换行原子 + 元素边界表，偏移 ↔ Range 双向映射<br>
+        <b>几何</b> <code>caretRectOf</code> <code>liveCaretRect</code> <code>ghostAnchorRect</code> <code>positionGhost</code>：行尾锚点 → 空间不足折行 → 夹在内容区<br>
+        <b>候选</b> <code>inlineComplete</code> + <code>layerOn</code> 分层过滤（8 类词条各自开关）
+      </p></div>
+      <div class="box"><h3>预测与状态机</h3><p>
+        <code>schedulePredict</code> 250ms 停顿<br>
+        <code>applyLlmResult</code> 文本新鲜度<br>
+        <code>tryConsumeLlmGhost</code> 逐字吃掉虚影<br>
+        Tab/ESC/→：回合 → 模型 → 轮次 → 词库
+      </p></div>
+      <div class="box"><h3>设置与埋点</h3><p>
+        <code>GhostSettingsCard</code> 六个分区<br>
+        <code>markShown</code> / <code>acceptedStore</code> 飞轮<br>
+        localStorage 8 个键
+      </p></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼<span>fetch /api/* · 只发选定路由</span></div>
+
+  <div class="band l2">
+    <div class="tag">L2<small>Node 半</small></div>
+    <div class="body">
+      <div class="box"><h3>HTTP 路由</h3><p><code>/api/dicts</code> <code>/predict</code><br><code>/suggest</code> <code>/probe</code><br><code>/providers</code> <code>/health</code> <code>/metrics</code></p></div>
+      <div class="box"><h3>路由与回退</h3><p><code>pickRoute</code> 动态发现<br><code>fallbackPolicyOf</code> 默认 none<br><code>buildAttemptRoutes</code> 同 provider 才扩</p></div>
+      <div class="box"><h3>模型调用</h3><p><code>prepareCall</code> + <code>stream</code><br>6s 硬预算 · 新请求取消旧的<br>usage / chunk 统计</p></div>
+      <div class="box"><h3>候选清洗</h3><p><code>parseCandidates</code>：回显闸门<br>动作句改写 · 6 字重合 · 去重<br>取 3 条</p></div>
+      <div class="box"><h3>观测</h3><p><code>recordMetric</code> 环形 50<br>attempts / chunkTypes<br>lastPredictRaw</p></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼<span>ctx.inject(['llm','slots','shortcuts'])</span></div>
+
+  <div class="band l1">
+    <div class="tag">L1<small>引擎与数据</small></div>
+    <div class="body">
+      <div class="box"><h3>engine.js · 436 行</h3><p>分词 → 索引 → 匹配打分 → 方向层 → 质量重排（飞轮）→ 外部词库解析；无 DOM / 无 I/O，可单测</p></div>
+      <div class="box"><h3>内置与社区词库</h3><p><code>builtin-dicts.json</code> 85 KB<br><code>packs/*.json</code> 放入即用</p></div>
+      <div class="box"><h3>个人数据（localStorage）</h3><p><code>learned</code> 个人词库 · <code>accepted</code> 接受统计<br><code>custom</code> 外部导入 · <code>layers</code> 分层开关<br><code>route</code> · <code>fallback</code> · <code>keys</code></p></div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="band l0">
+    <div class="tag">L0<small>宿主 DSH</small></div>
+    <div class="body">
+      <div class="box wide"><h3>平台能力</h3><p>cordis 服务（<code>llm</code> / <code>slots</code> / <code>shortcuts</code>）· 插槽 <code>conversation.input.overlay</code> · Lexical contenteditable 编辑器 · 对话 DOM（<code>data-chat-flow</code>）· IME 组合态</p></div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h2>一次预测的链路</h2>
+    <div class="steps">
+      <div class="step"><b>① 输入</b>onEdInput → 文本模型算偏移与光标矩形</div>
+      <div class="sep">→</div>
+      <div class="step"><b>② 词库命中</b>inlineComplete → 分层过滤 → 0ms 立即显示</div>
+      <div class="sep">→</div>
+      <div class="step"><b>③ 停顿 250ms</b>POST /api/predict（带 transcript / hints / route / fallback）</div>
+      <div class="sep">→</div>
+      <div class="step"><b>④ 服务端</b>路由解析 → 单路由调用 → 清洗（回显闸门 / 动作句）</div>
+      <div class="sep">→</div>
+      <div class="step"><b>⑤ 渲染</b>新鲜度判定 → 行尾锚点 → 折行夹取</div>
+      <div class="sep">→</div>
+      <div class="step"><b>⑥ 接受</b>Tab 插入 → 记接受 → 飞轮重排</div>
+    </div>
+    <div class="note">
+      <b>三条不变量：</b>绘制只信浏览器实时选区（不信偏移反推）· 插入前做重复守卫 · 默认零回退，跨 provider 回退代码不存在。
+    </div>
+  </div>
+</body>
+</html>

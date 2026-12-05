@@ -3,6 +3,35 @@
 本插件的版本记录：每个版本解决了什么问题、新增了什么能力。
 格式参考 Keep a Changelog，版本号遵循语义化（`主.次.修订`）。
 
+## [0.8.1] — 2026-12-05 — 改名 Super Vibe Bot + 设置页深色主题修复
+
+### 变更
+
+- 包名 / 仓库 / 插件 id：`dsh-ghost-completion` → `super-vibe-bot`。
+- 开源协议：MIT → **AGPL-3.0-or-later**（随仓库附带 `LICENSE`）。
+- 随之对齐的内部标识：客户端模块 id、API 路径 `/super-vibe-bot/api/*`、
+  设置卡片 `plugins.bundle.config` 的 key、调试桥 `window.__superVibeBot`。
+- 浏览器端 localStorage 状态（学习词库 / 导入词库 / 键位 / 分层开关 / 路由选择）
+  在首次加载时从旧前缀自动迁移一次，不需要重新配置。
+- 升级提醒：profile 的依赖与 bundles 行改成 `super-vibe-bot` 后需重启应用，
+  旧包名的 bundle 行才会换成新的。
+
+### 修复
+
+- **设置页模型下拉在深色主题下白底浅字、完全看不清**：原样式引用的
+  `--dsw-alias-bg-raised` / `--dsw-alias-border-subtle` / `--dsw-alias-fg-muted`
+  在本版主题里并不存在，全部回落到半透明底色，原生 `<select>` 的弹层于是落到
+  浏览器默认浅色底上。改为使用主题真实 token（`--dsw-alias-bg-module-platform`、
+  `--dsw-alias-label-*`、`--dsw-alias-border-l2`、`--dsw-alias-state-warn-label`），
+  并给卡片内的原生控件按 `body[data-ds-dark-theme]` 声明 `color-scheme: dark`，
+  `<option>` 的背景/文字走主题变量；不再硬编码任何白底或浅色文字。
+
+### 优化
+
+- 设置页模型选择：provider 显示为人话名字（DeepSeek 官方 API / OpenCode Go 套餐 …），
+  当前路由一行同时显示 id 便于排查，并提示「DeepSeek 官方 API / deepseek-flash」
+  就是本对话在用的模型。
+
 ## [0.8.0] — 2026-11-06 — 分层开关 + 回显修复
 
 依据真实埋点（1626 次展示 / 267 次接受 / 16.8%）重新配置默认值。

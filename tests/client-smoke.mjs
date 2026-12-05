@@ -156,7 +156,7 @@ try {
   console.error('FAIL: 二次加载(热更新)抛出异常 ->', error && error.stack || error)
   process.exit(1)
 }
-if (globalThis.window.__ghostCompletion === undefined || globalThis.window.__ghostCompletion === null) {
+if (globalThis.window.__superVibeBot === undefined || globalThis.window.__superVibeBot === null) {
   console.error('FAIL: 二次加载后调试桥不存在')
   process.exit(1)
 }

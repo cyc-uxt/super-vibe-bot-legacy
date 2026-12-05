@@ -1,5 +1,5 @@
 /**
- * dsh-ghost-completion — pure completion engine (Node, no DOM).
+ * super-vibe-bot — pure completion engine (Node, no DOM).
  *
  * This module is deliberately free of browser/DOM dependencies so the Node
  * test suite (tests/engine.test.mjs) can exercise the exact matching rules the

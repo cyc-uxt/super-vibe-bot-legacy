@@ -85,8 +85,8 @@
 
 词库的「准确性」不再只来自静态收录，还有三条会自我强化的数据流：
 
-1. 个人接受信号（本机 localStorage `dsh-ghost-completion.accepted.v1`）：每次虚影展示记 shown，TAB/→ 接受记 accepted。accepted>0 的候选跨层级冒泡到前排；展示 ≥8 次却从未被接受的条目沉底（不删除）。
-2. 个人词包：控制台 `window.__ghostCompletion.exportPack()` 导出 ghost-pack.json（含 dicts/directions/popularity/learned）；`importPack(file)` 合并导入（计数取 max）。换机、备份、好友分享的通道。
+1. 个人接受信号（本机 localStorage `super-vibe-bot.accepted.v1`）：每次虚影展示记 shown，TAB/→ 接受记 accepted。accepted>0 的候选跨层级冒泡到前排；展示 ≥8 次却从未被接受的条目沉底（不删除）。
+2. 个人词包：控制台 `window.__superVibeBot.exportPack()` 导出 ghost-pack.json（含 dicts/directions/popularity/learned）；`importPack(file)` 合并导入（计数取 max）。换机、备份、好友分享的通道。
 3. 社区词包（GitHub/群文件分发的 ghost-pack.json）：放进插件包 `packs/` 目录即自动加载，包内条目作为附加候选、popularity 参与排序（本地已有记录的条目以本人数据优先）。模板 schema 与导出格式同构（schemaVersion 1）。
 
 模型预测层的「集体智能」由基础模型承担（每个用户共享同一模型的数据红利）；词库层与方向层的飞轮由上述三层承载。

@@ -1,4 +1,4 @@
-# dsh-ghost-completion 问题与改进汇总
+# super-vibe-bot 问题与改进汇总
 > 输入框「幽灵补全」插件：Copilot 式淡色虚影 + TAB 接受/切换，覆盖**词库补全 · 模型整句预测 · 回合建议**三层能力。
 > 本文汇总从首版到现在的全部关键问题、根因、修复方式，以及当前行为规格与后续方向。
 
@@ -56,7 +56,7 @@
 | A1 | 插件装了、服务器半正常，但输入框毫无反应，且**无任何报错** | 调用了 `slots.effect(...)`，而 `effect()` 在**注入上下文** `slotCtx` 上，不在 `slots` 服务对象上；守卫检测到方法不存在就静默 return | 改为 `slotCtx.effect(...)`，并补兜底与显式告警 |
 | A2 | 第一次诊断为「输入框是 textarea」的假设导致永远找不到元素 | DSH 的 composer 是 **Lexical contenteditable**（`role="textbox"`），不是 `<textarea>` | 整个 DOM 层重写：光标矩形用 `Selection` Range、接受补全用 `execCommand('insertText')` |
 | A3 | 宿主 `llm` 服务读不到（`llm-unavailable`） | cordis 服务必须经 `ctx.inject(['llm'], cb)` 声明后才能访问；直接 `ctx.llm` 为 undefined，且曾把失败结果永久缓存 | 改为 `ctx.inject` 惰性绑定（`llmCtx.llm` + `llmCtx.get('llm')` 双通道） |
-| A4 | 改完客户端代码后热更新，**整个插件静默失效**（无虚影、服务端零请求，`/api/health` 的 `attempts` 为空、`model` 为 null） | 调试桥用 `Object.defineProperty(window, '__ghostCompletion', { configurable: false })` 定义；热更新让模块被**再次执行**，第二次定义抛 `TypeError` → factory 抛异常 → 插件根本不挂载 | 改为 `configurable: true` 且允许重复定义；新增「二次加载」冒烟测试（`HMR-RELOAD-OK`）锁死这类问题 |
+| A4 | 改完客户端代码后热更新，**整个插件静默失效**（无虚影、服务端零请求，`/api/health` 的 `attempts` 为空、`model` 为 null） | 调试桥用 `Object.defineProperty(window, '__superVibeBot', { configurable: false })` 定义；热更新让模块被**再次执行**，第二次定义抛 `TypeError` → factory 抛异常 → 插件根本不挂载 | 改为 `configurable: true` 且允许重复定义；新增「二次加载」冒烟测试（`HMR-RELOAD-OK`）锁死这类问题 |
 | A4b | 表现同 A4，但这次有**确凿报错**：`Uncaught ReferenceError: isEffectivelyEmpty is not defined`（recalcNow 每次调用都抛） | 几轮前的「positionGhost 重写」补丁，替换区间把夹在中间的 `isEffectivelyEmpty` **函数定义整个删掉**；调用它的地方有 5 处 → 每次重算必崩，且在发请求之前就崩（服务端零请求与之一致） | 恢复定义；冒烟测试新增「关键函数存在性」清单（`CRITICAL-FNS-OK`：12 个 recalcNow 依赖的定义必须在源码中），把"区间替换误删定义"这类事故锁死 |
 
 ### B. 输入框 DOM 与文本模型
@@ -121,7 +121,7 @@
 |---|---|---|
 | F1 | 接受信号采集 | 每次展示记 `shown`、TAB/→ 接受记 `accepted`（区分来源层） |
 | F2 | 质量重排 | `accepted>0` 的候选跨层级冒泡；展示 ≥8 次从未被接受的沉底（不删除） |
-| F3 | 个人词包导出/导入 | 控制台 `window.__ghostCompletion.exportPack()` / `importPack(file)`；计数取 max 合并 |
+| F3 | 个人词包导出/导入 | 控制台 `window.__superVibeBot.exportPack()` / `importPack(file)`；计数取 max 合并 |
 | F4 | 社区词包 | `package/packs/*.json` 自动加载；popularity 参与排序（本地记录优先） |
 | F5 | 外部词库导入（UI） | 设置页「外部词库」：`.txt/.md`（每行一条，`#` 注释）、`.csv`（取首列）、`.json`（数组 / 分类对象 / ghost-pack） |
 | F6 | 词库扩容与工程类 | 约束 128 → 389，新增 `engineering` 66 条（规划/代码质量/调试/性能/构建/交付）；新增 8 个领域轨迹（MCU/前端/后端/安全/学术/AI-数据/绘画/通用） |
@@ -130,7 +130,7 @@
 
 | # | 能力 | 用途 |
 |---|---|---|
-| G1 | `window.__ghostCompletion.dump()` | 输出文本模型原子序列 / 光标偏移 / 读到全文 / round / cands / llm / lastAccept，一次定位"位置错"还是"内容错" |
+| G1 | `window.__superVibeBot.dump()` | 输出文本模型原子序列 / 光标偏移 / 读到全文 / round / cands / llm / lastAccept，一次定位"位置错"还是"内容错" |
 | G2 | Tab 决策日志 | 每次按 Tab 打印 `{caret, turn, llm, local, round}`，看清走了哪条分支 |
 | G3 | 预测调度日志 | `schedule predict {at, len, tail, empty, hasRect}`，区分"没安排预测"与"安排了但画不出" |
 | G4 | `/api/probe` + `/api/health` + `/api/metrics` | 请求形态探测、链路绑定状态、耗时与 token |
@@ -181,13 +181,13 @@
 
 | key | 内容 |
 |---|---|
-| `dsh-ghost-completion.enabled` | 插件总开关 |
-| `dsh-ghost-completion.model.v1` | 是否启用模型预测 |
-| `dsh-ghost-completion.learned.v1` | 个人学习词库（发送过的消息沉淀，上限 500） |
-| `dsh-ghost-completion.accepted.v1` | 接受/展示统计（飞轮，上限 2000） |
-| `dsh-ghost-completion.custom.v1` | 外部导入词库（上限 2000） |
-| `dsh-ghost-completion.keys.v1` | 快捷键绑定 |
-| `dsh-ghost-completion.route.v1` | 选定的 provider / model |
+| `super-vibe-bot.enabled` | 插件总开关 |
+| `super-vibe-bot.model.v1` | 是否启用模型预测 |
+| `super-vibe-bot.learned.v1` | 个人学习词库（发送过的消息沉淀，上限 500） |
+| `super-vibe-bot.accepted.v1` | 接受/展示统计（飞轮，上限 2000） |
+| `super-vibe-bot.custom.v1` | 外部导入词库（上限 2000） |
+| `super-vibe-bot.keys.v1` | 快捷键绑定 |
+| `super-vibe-bot.route.v1` | 选定的 provider / model |
 
 **文件**
 
@@ -202,11 +202,11 @@
 **调试入口**
 
 ```js
-window.__ghostCompletion.diag()        // 预测链路状态（transcript 条数/字符数/候选数/错误）
-window.__ghostCompletion.dump()        // 运行时快照：atoms / caret / text / round / cands / llm / lastAccept
-window.__ghostCompletion.suggestDiag() // 回合建议链路状态
-window.__ghostCompletion.suggestNow()  // 手动触发一次建议
-window.__ghostCompletion.exportPack()  // 导出个人词包
+window.__superVibeBot.diag()        // 预测链路状态（transcript 条数/字符数/候选数/错误）
+window.__superVibeBot.dump()        // 运行时快照：atoms / caret / text / round / cands / llm / lastAccept
+window.__superVibeBot.suggestDiag() // 回合建议链路状态
+window.__superVibeBot.suggestNow()  // 手动触发一次建议
+window.__superVibeBot.exportPack()  // 导出个人词包
 ```
 
 **HTTP**
@@ -278,7 +278,7 @@ window.__ghostCompletion.exportPack()  // 导出个人词包
 
 | # | 问题 | 当前状态 | 恢复时的第一步 |
 |---|---|---|---|
-| P1 | 光标在行中间时虚影压住右侧原文 | 已实现「行尾锚点」（同 `top` 取最大 `right`），尚未充分验证 | 用 `window.__ghostCompletion.dump()` 对比 `caret` 与虚拟行盒；重点看自动换行长段落、浏览器缩放 125%/150% |
+| P1 | 光标在行中间时虚影压住右侧原文 | 已实现「行尾锚点」（同 `top` 取最大 `right`），尚未充分验证 | 用 `window.__superVibeBot.dump()` 对比 `caret` 与虚拟行盒；重点看自动换行长段落、浏览器缩放 125%/150% |
 | P2 | 换行后虚影的最终定位仍偶有偏差 | 已切到实时选区矩形（`liveCaretRect`），并用 `Range.toString()` 做新鲜度判定 | 若复现，先看控制台是否有 `predict dropped (caret moved)`；无该日志则为 `caretRectOf` 的空段落兜底不准 |
 | P3 | 字符偏移与浏览器 DOM 两套坐标并存 | 偏移仍用于插入/token 判定，绘制已不再依赖偏移 | 若要彻底统一：把插入也改为直接使用 `Selection` Range（`execCommand` 前不再重建 Range） |
 | P4 | 预测延迟 0.8~1.5s | 一次性请求，无流式 | 改 SSE：服务端逐块 flush，客户端逐字追加虚影文本 |

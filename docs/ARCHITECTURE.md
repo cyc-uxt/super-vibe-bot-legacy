@@ -1,4 +1,4 @@
-# 架构说明（dsh-ghost-completion v0.8.0）
+# 架构说明（super-vibe-bot v0.8.0）
 
 ## 一、规模
 
@@ -106,6 +106,6 @@
 | 项 | 路径 |
 |---|---|
 | 源码 | `<repo>` |
-| 安装 | `<profile>/node_modules/dsh-ghost-completion`（Junction → 源码） |
-| 远端 | `github.com/cyc-uxt/dsh-ghost-completion`（private） |
+| 安装 | `<profile>/node_modules/super-vibe-bot`（Junction → 源码） |
+| 远端 | `github.com/cyc-uxt/super-vibe-bot`（public） |
 | 生效 | 服务端改动需重启 DSH；客户端随刷新热更新 |

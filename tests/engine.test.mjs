@@ -1,5 +1,5 @@
 /**
- * dsh-ghost-completion — engine tests (node:test, no DOM).
+ * super-vibe-bot — engine tests (node:test, no DOM).
  *
  * Covers the contract the browser half relies on:
  *   tokenizeForLearning (mixed CJK/ASCII, slash instructions, oversize runs)

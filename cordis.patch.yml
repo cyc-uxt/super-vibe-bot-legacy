@@ -1,15 +1,15 @@
-# dsh-ghost-completion bundle patch.
+# super-vibe-bot bundle patch.
 #
 # Manual mount equivalent (profile cordis.patch.yml):
 #
 #   - insert:
-#       - id: ghost-completion
-#         name: 'dsh-ghost-completion'
+#       - id: super-vibe-bot
+#         name: 'super-vibe-bot'
 #
-# Only the Node half loads through this row (the /dsh-ghost-completion/api
+# Only the Node half loads through this row (the /super-vibe-bot/api
 # dicts route). The web client half is served through exports["./client"],
 # pulled in by the browser boot graph, and mounts the ghost-text overlay into
 # the composer through the conversation.input.overlay slot.
 - insert:
-    - id: ghost-completion
-      name: 'dsh-ghost-completion'
+    - id: super-vibe-bot
+      name: 'super-vibe-bot'

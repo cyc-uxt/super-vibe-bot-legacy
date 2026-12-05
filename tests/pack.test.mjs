@@ -1,5 +1,5 @@
 /**
- * dsh-ghost-completion — community pack merge tests (node:test, no network).
+ * super-vibe-bot — community pack merge tests (node:test, no network).
  *
  * mergePacks 是社区词包(数据飞轮社区层)的纯函数核心:
  *   包内条目追加且与内置词库去重(内置优先)

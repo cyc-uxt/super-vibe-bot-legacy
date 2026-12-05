@@ -1,5 +1,5 @@
 /**
- * dsh-ghost-completion — client half (plain JavaScript, no build step).
+ * super-vibe-bot — client half (plain JavaScript, no build step).
  *
  * Copilot-style ghost text for the DSH chat composer:
  *
@@ -13,7 +13,7 @@
  *   until typing resumes.
  *
  * Data surfaces:
- *   GET <mount>/dsh-ghost-completion/api/dicts (same origin — document.baseURI
+ *   GET <mount>/super-vibe-bot/api/dicts (same origin — document.baseURI
  *   relative, mirroring dsh-ide-git's API_BASE comment) feeds the builtin
  *   dictionary; personal tokens learned from SENT messages live in
  *   localStorage and always outrank it.
@@ -33,23 +33,45 @@
  * code for the Node test suite.
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-ghost-completion',
+  id: 'super-vibe-bot',
   factory: (require) => {
     const React = require('react')
     const E = React.createElement
     const useRef = React.useRef
     const useEffect = React.useEffect
 
-    const NS = 'dsh-ghost-completion'
-    const SETTINGS_KEY = 'dsh-ghost-completion'
+    const NS = 'super-vibe-bot'
+    /* 设置卡片挂在插件详情页(plugins.bundle.config), key 必须等于包名 */
+    const SETTINGS_KEY = NS
+    /* 浏览器端状态全部挂在 NS 前缀下 —— 集中定义, 改名时一处迁移 */
     const LS_CUSTOM = NS + '.custom.v1'
+    const LS_LEARNED = NS + '.learned.v1'
+    const LS_ENABLED = NS + '.enabled'
+    const LS_ACCEPTED = NS + '.accepted.v1'
+    const LS_KEYS = NS + '.keys.v1'
+    const LS_MODEL = NS + '.model.v1'
+    const LS_ROUTE = NS + '.route.v1'
+    const LS_FALLBACK = NS + '.fallback.v1'
+    const LS_LAYERS = NS + '.layers.v1'
     /* API base is MOUNT-RELATIVE (no leading slash): fetch resolves it against
        document.baseURI, which dsh serves as the mount the page was loaded from
        — the origin root, or a prefix-stripping proxy's sub-path. */
     const API_BASE = NS + '/api'
-    const LS_LEARNED = NS + '.learned.v1'
-    const LS_ENABLED = NS + '.enabled'
-    const LS_ACCEPTED = NS + '.accepted.v1'
+
+    /* 旧包名(dsh-ghost-completion)的浏览器端状态迁移一次: 学习词库/导入词库/
+       键位与分层开关都是用户资产, 不该因为改名被清空; 新键已存在则不覆盖。 */
+    const LEGACY_NS = 'dsh-ghost-completion'
+    function migrateLegacyStorage() {
+      try {
+        for (const key of [SETTINGS_KEY, LS_CUSTOM, LS_LEARNED, LS_ENABLED, LS_ACCEPTED, LS_KEYS, LS_MODEL, LS_ROUTE, LS_FALLBACK, LS_LAYERS]) {
+          if (localStorage.getItem(key) !== null) continue
+          const legacy = localStorage.getItem(LEGACY_NS + key.slice(NS.length))
+          if (legacy !== null) localStorage.setItem(key, legacy)
+        }
+      } catch (error) { void error }
+    }
+    migrateLegacyStorage()
+
     const LEARNED_CAP = 500
     const ACCEPTED_CAP = 2000
     const WRITE_THROTTLE_MS = 2000
@@ -404,7 +426,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    /* 自查数据: 控制台 window.__ghostCompletion.diag() 可看预测链路真实状态 */
+    /* 自查数据: 控制台 window.__superVibeBot.diag() 可看预测链路真实状态 */
     const diagState = { lastPredictAt: 0, lastPrefixLen: 0, lastTranscriptCount: 0, lastTranscriptChars: 0, lastCandidates: 0, lastError: '' }
     /* 回合建议链路的诊断(模块作用域: 桥接与控制台都能读) */
     const suggestDiag = { lastTrigger: '', lastRequestAt: 0, lastOk: false, lastCount: 0, lastError: '' }
@@ -733,11 +755,11 @@ window.__ModuleLoader__.load({
           }
           window.dispatchEvent(new Event(NS + ':dicts'))
         }).catch((error) => {
-          console.warn('[dsh-ghost-completion] builtin dictionary fetch failed, falling back to an empty one: ' + messageOf(error))
+          console.warn('[super-vibe-bot] builtin dictionary fetch failed, falling back to an empty one: ' + messageOf(error))
           window.dispatchEvent(new Event(NS + ':dicts'))
         })
       } catch (error) {
-        console.warn('[dsh-ghost-completion] builtin dictionary fetch failed: ' + messageOf(error))
+        console.warn('[super-vibe-bot] builtin dictionary fetch failed: ' + messageOf(error))
       }
     }
     fetchDicts()
@@ -1264,7 +1286,7 @@ window.__ModuleLoader__.load({
             /* 请求发出后用户又打了几个字: 若结果仍以这些字开头, 裁掉继续用 */
             lateTrim = liveNow.slice(pendingPrefix.length)
           } else {
-            console.debug('[dsh-ghost-completion] predict dropped (caret moved)', JSON.stringify({ liveTail: liveNow.slice(-12), reqTail: pendingPrefix.slice(-12) }))
+            console.debug('[super-vibe-bot] predict dropped (caret moved)', JSON.stringify({ liveTail: liveNow.slice(-12), reqTail: pendingPrefix.slice(-12) }))
             return /* 用户已改动(删字/换行) */
           }
         }
@@ -1470,7 +1492,7 @@ window.__ModuleLoader__.load({
             }
             diagState.lastCandidates = payload.candidates.length
             diagState.lastError = ''
-            console.debug('[dsh-ghost-completion] predict ok', JSON.stringify({ transcript: diagState.lastTranscriptCount, chars: diagState.lastTranscriptChars, cands: payload.candidates.length }))
+            console.debug('[super-vibe-bot] predict ok', JSON.stringify({ transcript: diagState.lastTranscriptCount, chars: diagState.lastTranscriptChars, cands: payload.candidates.length }))
             predictPending = false
             applyLlmResult(at, seq, payload)
             if (destroyed === false) recalcSoon()
@@ -1497,7 +1519,7 @@ window.__ModuleLoader__.load({
           const probe = String(text).replace(/\s+$/, '')
           if (probe !== '' && beforeText.endsWith(probe) === true) {
             lastAccept = { path, at, text: probe.slice(0, 24), skipped: true, at2: Date.now() }
-            console.debug('[dsh-ghost-completion] skip repeated insert', path)
+            console.debug('[super-vibe-bot] skip repeated insert', path)
             return true /* 视为已处理: 不再插入, 也不落到宿主默认行为 */
           }
         } catch (error) {
@@ -1633,7 +1655,7 @@ window.__ModuleLoader__.load({
           const emptyDraft = isEffectivelyEmpty(before) && !conversationRunning()
           /* 空输入框且没有暖色建议时才预测开场语; 有建议就让建议唱主角 */
           if (emptyDraft === false || turnSuggestions.length === 0) {
-            console.debug('[dsh-ghost-completion] schedule predict', JSON.stringify({ at, len: before.length, tail: before.slice(-8), empty: emptyDraft, hasRect: rect !== null }))
+            console.debug('[super-vibe-bot] schedule predict', JSON.stringify({ at, len: before.length, tail: before.slice(-8), empty: emptyDraft, hasRect: rect !== null }))
             schedulePredict(before, at, emptyDraft ? 700 : PREDICT_IDLE_MS, emptyDraft)
           }
           return
@@ -1990,7 +2012,7 @@ window.__ModuleLoader__.load({
              新出现的预测被跳过、Tab 落到宿主默认处理(焦点被切走)。 */
           const turnTextTab = turnGhostAt >= 0 ? currentTurnText() : null
           const visibleLlmTab = llmCand !== null && llmCand.at === lastCaretOffset ? currentLlmText() : null
-          console.debug('[dsh-ghost-completion] tab', JSON.stringify({
+          console.debug('[super-vibe-bot] tab', JSON.stringify({
             caret: lastCaretOffset,
             turn: turnTextTab === null ? null : turnTextTab.slice(0, 20),
             llm: visibleLlmTab === null ? null : visibleLlmTab.slice(0, 20),
@@ -2171,7 +2193,7 @@ window.__ModuleLoader__.load({
         lastSuggestKey = key
         suggestDiag.lastRequestAt = Date.now()
         const seq = ++suggestSeq
-        console.debug('[dsh-ghost-completion] suggest request', JSON.stringify({ transcript: transcript.length }))
+        console.debug('[super-vibe-bot] suggest request', JSON.stringify({ transcript: transcript.length }))
         try {
           fetch(API_BASE + '/suggest', {
             method: 'POST',
@@ -2197,7 +2219,7 @@ window.__ModuleLoader__.load({
             suggestDiag.lastOk = true
             suggestDiag.lastCount = list.length
             suggestDiag.lastError = ''
-            console.debug('[dsh-ghost-completion] suggest ok', JSON.stringify({ count: list.length }))
+            console.debug('[super-vibe-bot] suggest ok', JSON.stringify({ count: list.length }))
             if (list.length === 0) { clearTurnSuggestions(); return }
             turnSuggestions = list.slice(0, 3)
             turnSuggestIndex = 0
@@ -2205,7 +2227,7 @@ window.__ModuleLoader__.load({
           }).catch((error) => {
             suggestDiag.lastOk = false
             suggestDiag.lastError = error instanceof Error ? error.message : String(error)
-            console.debug('[dsh-ghost-completion] suggest failed', suggestDiag.lastError)
+            console.debug('[super-vibe-bot] suggest failed', suggestDiag.lastError)
           })
         } catch (error) {
           void error
@@ -2337,16 +2359,16 @@ window.__ModuleLoader__.load({
               try { offA() } catch (error) { void error }
               try { offB() } catch (error) { void error }
             }
-          }, 'dsh-ghost-completion: slots')
+          }, 'super-vibe-bot: slots')
         } else {
-          try { offOverlay() } catch (error) { console.warn('[dsh-ghost-completion] overlay seat registration failed: ' + messageOf(error)) }
-          try { offCard() } catch (error) { console.warn('[dsh-ghost-completion] settings card registration failed: ' + messageOf(error)) }
+          try { offOverlay() } catch (error) { console.warn('[super-vibe-bot] overlay seat registration failed: ' + messageOf(error)) }
+          try { offCard() } catch (error) { console.warn('[super-vibe-bot] settings card registration failed: ' + messageOf(error)) }
         }
       })
     }
 
     /* ---- 个人词包导出/导入 (数据飞轮的个人层/社区层最小通道) ----
-       控制台入口: window.__ghostCompletion.exportPack() 下载 ghost-pack.json;
+       控制台入口: window.__superVibeBot.exportPack() 下载 ghost-pack.json;
        importPack(fileOrJson) 合并 popularity/learned(计数取 max, 去重)。
        共享完整词库请把 pack 文件放进插件包的 packs/ 目录(服务端自动加载)。 */
 
@@ -2444,7 +2466,7 @@ window.__ModuleLoader__.load({
       }),
     }
     try {
-      Object.defineProperty(window, '__ghostCompletion', bridgeDescriptor)
+      Object.defineProperty(window, '__superVibeBot', bridgeDescriptor)
     } catch (error) {
       void error
     }
@@ -2452,9 +2474,6 @@ window.__ModuleLoader__.load({
     /* ======================================================================
        设置卡片 (plugins.bundle.config 插槽): 快捷键绑定 / 冲突检测 / 词库与来源
        ====================================================================== */
-
-    const LS_KEYS = NS + '.keys.v1'
-    const LS_MODEL = NS + '.model.v1'
 
     const KEY_CHOICES = [
       { value: 'Tab', label: 'Tab' },
@@ -2492,10 +2511,6 @@ window.__ModuleLoader__.load({
       keyConfig = next
       try { localStorage.setItem(LS_KEYS, JSON.stringify(next)) } catch (error) { void error }
     }
-
-    const LS_ROUTE = NS + '.route.v1'
-    const LS_FALLBACK = NS + '.fallback.v1'
-    const LS_LAYERS = NS + '.layers.v1'
 
     /* 每种词条一个开关。默认值按实测接受率决定: 个人词库/约束/模型开,
        暖色回合建议(0.8%)、方向轨迹(0%)、斜杠指令(0%) 默认关。 */
@@ -2624,6 +2639,39 @@ window.__ModuleLoader__.load({
       }
     }
 
+    /* 设置卡片里的人话名字: provider id 对用户没意义, 但排查时还要能对上。 */
+    const PROVIDER_LABEL = {
+      'deepseek-official': 'DeepSeek 官方 API',
+      'deepseek-account': 'DeepSeek 账号',
+      'opencode-go': 'OpenCode Go 套餐',
+      'deepseek-modlens': 'DeepSeek (modlens)',
+      'modlens-deepseek-account': 'DeepSeek 账号 (modlens)',
+      'modlens-opencode-go': 'OpenCode Go (modlens)',
+    }
+    const providerLabel = (id) => (typeof PROVIDER_LABEL[id] === 'string' ? PROVIDER_LABEL[id] : String(id))
+
+    /* 设置卡片的主题修正(一次性样式表): 原生 <select> 的弹层默认按浅色渲染,
+       深色主题下就是白底 + 继承来的浅色文字 —— 加 color-scheme 让 UA 按深色画。
+       option 背景/文字一律走主题 token, 不写死任何颜色。 */
+    let settingsStyleEl = null
+    function ensureSettingsStyle() {
+      if (typeof document === 'undefined' || document.head === null) return
+      if (settingsStyleEl !== null && settingsStyleEl.isConnected === true) return
+      try {
+        const el = document.createElement('style')
+        el.setAttribute('data-ghost-settings-style', '')
+        el.textContent = [
+          '[data-ghost-settings]{color:var(--dsw-alias-label-primary)}',
+          '[data-ghost-settings] select,[data-ghost-settings] button,[data-ghost-settings] input{color-scheme:light}',
+          'body[data-ds-dark-theme] [data-ghost-settings] select,body[data-ds-dark-theme] [data-ghost-settings] button,body[data-ds-dark-theme] [data-ghost-settings] input{color-scheme:dark}',
+          '[data-ghost-settings] select option{background-color:var(--dsw-alias-bg-module-platform);color:var(--dsw-alias-label-primary)}',
+          '[data-ghost-settings] select:focus-visible,[data-ghost-settings] button:focus-visible,[data-ghost-settings] input:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:1px}',
+        ].join('\n')
+        document.head.appendChild(el)
+        settingsStyleEl = el
+      } catch (error) { void error }
+    }
+
     function GhostSettingsCard(props) {
       const React2 = React
       const [tick, setTick] = React2.useState(0)
@@ -2682,11 +2730,13 @@ window.__ModuleLoader__.load({
         return () => { alive = false; clearInterval(timer) }
       }, [])
 
-      const rowStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '6px 0', borderBottom: '1px solid var(--dsw-alias-border-subtle, rgba(128,128,128,.18))' }
-      const muted = { color: 'var(--dsw-alias-fg-muted, #8a8a8a)', fontSize: '12px' }
-      const badge = { display: 'inline-block', padding: '1px 6px', borderRadius: '4px', fontSize: '11px', background: 'var(--dsw-alias-bg-raised, rgba(128,128,128,.14))' }
+      const rowStyle = { display: 'flex', alignItems: 'center', gap: '10px', padding: '6px 0', borderBottom: '1px solid var(--dsw-alias-border-l2)' }
+      const muted = { color: 'var(--dsw-alias-label-tertiary)', fontSize: '12px' }
+      const badge = { display: 'inline-block', padding: '1px 6px', borderRadius: '4px', fontSize: '11px', background: 'var(--dsw-alias-bg-module-platform)' }
       const sectionTitle = { margin: '14px 0 6px', fontWeight: 600, fontSize: '13px' }
-      const selectStyle = { padding: '2px 6px', borderRadius: '4px', background: 'var(--dsw-alias-bg-raised, rgba(128,128,128,.12))', color: 'inherit', border: '1px solid var(--dsw-alias-border-subtle, rgba(128,128,128,.3))' }
+      /* 原生控件一律用主题 token; 背景必须是实色 —— 半透明背景会让下拉弹层
+         落到浏览器默认的浅色底上, 深色主题里就成了白底浅字。 */
+      const selectStyle = { padding: '2px 6px', borderRadius: '4px', background: 'var(--dsw-alias-bg-module-platform)', color: 'var(--dsw-alias-label-primary)', border: '1px solid var(--dsw-alias-border-l2)' }
 
       const enabled = readEnabled()
       const modelOn = readModelEnabled()
@@ -2734,6 +2784,8 @@ window.__ModuleLoader__.load({
         return row.text.toLowerCase().indexOf(q) !== -1
       }).slice(0, 300)
 
+      ensureSettingsStyle()
+
       return E('div', { 'data-ghost-settings': '', style: { display: 'flex', flexDirection: 'column', gap: '4px' } },
         E('div', { style: sectionTitle }, '快捷键'),
         E('div', { style: rowStyle },
@@ -2746,7 +2798,7 @@ window.__ModuleLoader__.load({
           acceptInfo === null
             ? E('span', { style: muted }, '宿主快捷键服务不可用, 无法检测冲突')
             : (acceptInfo.conflicts.length > 0
-              ? E('span', { style: { ...muted, color: 'var(--dsw-alias-fg-warning, #d9822b)' } }, '被占用: ' + acceptInfo.conflicts.join(', '))
+              ? E('span', { style: { ...muted, color: 'var(--dsw-alias-state-warn-label)' } }, '被占用: ' + acceptInfo.conflicts.join(', '))
               : E('span', { style: muted }, '未发现冲突')),
         ),
         E('div', { style: rowStyle },
@@ -2759,7 +2811,7 @@ window.__ModuleLoader__.load({
           dismissInfo === null
             ? E('span', { style: muted }, '—')
             : (dismissInfo.conflicts.length > 0
-              ? E('span', { style: { ...muted, color: 'var(--dsw-alias-fg-warning, #d9822b)' } }, '被占用: ' + dismissInfo.conflicts.join(', '))
+              ? E('span', { style: { ...muted, color: 'var(--dsw-alias-state-warn-label)' } }, '被占用: ' + dismissInfo.conflicts.join(', '))
               : E('span', { style: muted }, '未发现冲突')),
         ),
         E('div', { style: { ...muted, marginTop: '4px' } }, '说明: 输入框内的 Tab / Esc 由插件接管; 若与宿主命令冲突会在此提示, 换一个键即可。'),
@@ -2777,8 +2829,8 @@ window.__ModuleLoader__.load({
               setRouteSel(next)
             },
           },
-            E('option', { value: '' }, '自动(默认路由)'),
-            catalog.providers.map((provider) => E('option', { key: provider, value: provider }, provider)),
+            E('option', { value: '' }, '自动（默认路由）'),
+            catalog.providers.map((provider) => E('option', { key: provider, value: provider }, providerLabel(provider))),
           ),
           E('select', {
             style: selectStyle,
@@ -2813,7 +2865,12 @@ window.__ModuleLoader__.load({
             },
           }, '测试'),
         ),
-        E('div', { style: { ...muted, marginTop: '2px' } }, routeSel.provider === '' ? '当前: 自动(优先 opencode-go 套餐, 默认 deepseek-v4.1-flash; 不可用会自动回落)' : ('当前: ' + routeSel.provider + ' / ' + (routeSel.model === '' ? '自动' : routeSel.model))),
+        E('div', { style: { ...muted, marginTop: '2px' } },
+          routeSel.provider === ''
+            ? '当前: 自动（默认路由：优先 OpenCode Go 套餐，取其中的 flash 模型；不可用时自动回落）'
+            : ('当前: ' + providerLabel(routeSel.provider) + '（' + routeSel.provider + '） / ' + (routeSel.model === '' ? '自动' : routeSel.model))),
+        E('div', { style: { ...muted, marginTop: '2px' } },
+          '本对话用的是 DeepSeek 官方 API / deepseek-flash；想让补全固定走同一个模型，就选这两项，然后点「测试」确认。'),
         E('div', { style: { ...muted, minHeight: '16px' } }, testState),
 
         E('div', { style: sectionTitle }, '词条类型（每种一个开关）'),
@@ -2921,7 +2978,7 @@ window.__ModuleLoader__.load({
               E('span', { style: { width: '92px', textAlign: 'right' } },
                 String(event.inputTokens || 0) + ' / ' + String(event.outputTokens || 0) + ' tok'),
               E('span', {
-                style: { width: '18px', textAlign: 'center', color: event.ok === true ? 'inherit' : 'var(--dsw-alias-fg-warning, #d9822b)' },
+                style: { width: '18px', textAlign: 'center', color: event.ok === true ? 'inherit' : 'var(--dsw-alias-state-warn-label)' },
               }, event.ok === true ? '✓' : '✗'),
             )),
         ),

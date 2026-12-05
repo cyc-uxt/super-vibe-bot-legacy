@@ -1,6 +1,9 @@
-# dsh-ghost-completion
+# Super Vibe Bot
 
-DSH Web GUI 插件：聊天输入框的「幽灵补全」——Copilot 式淡色虚影，TAB 接受/切换候选。
+DSH Web GUI 插件：按下 Tab 就能把愿望补全的输入框「幽灵补全」——Copilot 式淡色虚影，TAB 接受/切换候选。
+
+> 原名 `dsh-ghost-completion`，2026-12 起仓库与包名统一为 `super-vibe-bot`。
+> 浏览器端旧状态（学习词库/导入词库/键位与开关）会在首次加载时自动迁移，不需要重新配置。
 
 ## 能力
 
@@ -30,4 +33,4 @@ dsh plugin --profile <name> add <本目录路径>
 
 ## 开源协议
 
-MIT
+[AGPL-3.0-or-later](LICENSE)

@@ -1,10 +1,10 @@
 /**
- * dsh-ghost-completion — host half (plain JavaScript, no build step).
+ * super-vibe-bot — host half (plain JavaScript, no build step).
  *
  * Two read surfaces back the browser ghost text:
  *
- *   GET  /dsh-ghost-completion/api/dicts   -> { ok: true, data } | { ok: false, error }
- *   POST /dsh-ghost-completion/api/predict -> { ok: true, data: { text } } | { ok: false, error }
+ *   GET  /super-vibe-bot/api/dicts   -> { ok: true, data } | { ok: false, error }
+ *   POST /super-vibe-bot/api/predict -> { ok: true, data: { text } } | { ok: false, error }
  *
  * `dicts` serves the parsed assets/builtin-dicts.json of the package directory
  * ({ version, nouns, constraints, commands }), resolved from import.meta.url
@@ -32,10 +32,10 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
 
-export const name = 'dsh-ghost-completion'
+export const name = 'super-vibe-bot'
 export const inject = ['webServer']
 
-const ROUTE_PREFIX = '/dsh-ghost-completion/api'
+const ROUTE_PREFIX = '/super-vibe-bot/api'
 const PKG_DIR = path.dirname(path.dirname(fileURLToPath(import.meta.url))) /* package/ */
 const DICTS_PATH = path.join(PKG_DIR, 'assets', 'builtin-dicts.json')
 const PACKS_DIR = path.join(PKG_DIR, 'packs')
@@ -69,7 +69,7 @@ function loadDicts() {
     const parsed = JSON.parse(readFileSync(DICTS_PATH, 'utf8'))
     base = parsed !== null && typeof parsed === 'object' ? parsed : emptyDicts()
   } catch (error) {
-    console.warn('[dsh-ghost-completion] builtin dictionary not readable (' + DICTS_PATH + '), serving an empty one: '
+    console.warn('[super-vibe-bot] builtin dictionary not readable (' + DICTS_PATH + '), serving an empty one: '
       + (error instanceof Error ? error.message : String(error)))
     base = emptyDicts()
   }
@@ -105,7 +105,7 @@ function loadPacks() {
         const parsed = JSON.parse(readFileSync(path.join(PACKS_DIR, name), 'utf8'))
         if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) packs.push({ name, pack: parsed })
       } catch (error) {
-        console.warn('[dsh-ghost-completion] community pack unreadable, skipped: ' + name + ' (' + (error instanceof Error ? error.message : String(error)) + ')')
+        console.warn('[super-vibe-bot] community pack unreadable, skipped: ' + name + ' (' + (error instanceof Error ? error.message : String(error)) + ')')
       }
     }
   } catch (error) {
@@ -218,7 +218,7 @@ let inflightController = null
 function resetStalePredictLock() {
   if (predictInFlight !== true) return
   if (predictStartedAt > 0 && Date.now() - predictStartedAt < PREDICT_TIMEOUT_MS + 5_000) return
-  console.warn('[dsh-ghost-completion] predict lock stale, resetting')
+  console.warn('[super-vibe-bot] predict lock stale, resetting')
   predictInFlight = false
   predictStartedAt = 0
 }
@@ -240,11 +240,11 @@ function bindLlm(ctx) {
       }
       if (candidate !== undefined && candidate !== null && typeof candidate.stream === 'function') {
         llmService = candidate
-        console.info('[dsh-ghost-completion] harness llm service bound; model prediction enabled')
+        console.info('[super-vibe-bot] harness llm service bound; model prediction enabled')
       }
     })
   } catch (error) {
-    console.warn('[dsh-ghost-completion] llm injection unavailable: ' + (error instanceof Error ? error.message : String(error)))
+    console.warn('[super-vibe-bot] llm injection unavailable: ' + (error instanceof Error ? error.message : String(error)))
   }
 }
 
@@ -252,7 +252,7 @@ function resolveLlm() {
   if (llmService !== null) return llmService
   if (!llmWarned) {
     llmWarned = true
-    console.warn('[dsh-ghost-completion] harness llm service not resolvable; model prediction stays off (dictionary tier unaffected)')
+    console.warn('[super-vibe-bot] harness llm service not resolvable; model prediction stays off (dictionary tier unaffected)')
   }
   return null
 }
@@ -587,7 +587,7 @@ async function attemptPredict(llm, route, messages, context, controller, systemP
         stream = prepared.stream(Object.assign({}, prepared.config, {
           messages,
           system: systemText,
-          purpose: 'ghost-completion',
+          purpose: 'super-vibe-bot',
           sessionId: sessionIdOrFallback(context),
           signal: controller.signal,
         }))
@@ -635,7 +635,7 @@ async function attemptPredict(llm, route, messages, context, controller, systemP
 /* 设置页里选定的 provider/model 随请求发来; 先试它, 失败再回落到默认路由 */
 /* opencode-go 等 provider 强制要求会话标识(x-opencode-session), 缺了直接 400。
    客户端会带真实 sessionId; 万一没带, 用进程内稳定的兜底 id 而不是空值。 */
-const FALLBACK_SESSION_ID = 'ghost-completion-' + randomUUID()
+const FALLBACK_SESSION_ID = 'super-vibe-bot-' + randomUUID()
 
 function sessionIdOrFallback(context) {
   const fromContext = sessionIdOf(context)
@@ -799,7 +799,7 @@ async function runProbeOnce(llm, variant, prompt, probeSessionId, routeOverride)
     if (variant === 'plain') {
       stream = llm.stream({ provider, model, messages, signal: controller.signal })
     } else if (variant === 'plain-harness-msg') {
-      const harnessMessages = [{ id: randomUUID(), role: 'user', content: [{ type: 'text', text: prompt }], source: { kind: 'ghost-completion' } }]
+      const harnessMessages = [{ id: randomUUID(), role: 'user', content: [{ type: 'text', text: prompt }], source: { kind: 'super-vibe-bot' } }]
       stream = llm.stream({ provider, model, messages: harnessMessages, signal: controller.signal })
     } else if (variant === 'stream-system') {
       stream = llm.stream({ provider, model, messages, system: '你是一个简洁的助手。', signal: controller.signal })
@@ -813,7 +813,7 @@ async function runProbeOnce(llm, variant, prompt, probeSessionId, routeOverride)
       if (variant === 'prepare-session' || variant === 'prepare-session-real') {
         options.system = '你是一个简洁的助手。'
         options.sessionId = variant === 'prepare-session-real' ? (typeof probeSessionId === 'string' && probeSessionId !== '' ? probeSessionId : 'ghost-probe') : 'ghost-probe'
-        options.purpose = 'ghost-completion'
+        options.purpose = 'super-vibe-bot'
       }
       stream = prepared.stream(options)
     }
@@ -1063,6 +1063,6 @@ export function apply(ctx) {
   bindLlm(ctx)
   ctx.effect(
     () => ctx.webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, handler: handle }),
-    'dsh-ghost-completion: /dsh-ghost-completion/api dicts+predict routes',
+    'super-vibe-bot: /super-vibe-bot/api dicts+predict routes',
   )
 }

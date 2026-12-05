@@ -3,3 +3,17 @@ node_modules/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# ---- 本机凭据：永远不要提交 ----
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+id_rsa*
+id_ed25519*
+secrets.json
+credentials.json
+credentials.*.json

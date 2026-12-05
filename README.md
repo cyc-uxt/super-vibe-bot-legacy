@@ -105,6 +105,8 @@ Tab 接受、Esc 切换。默认**关闭**——它最贵，而且不是所有�
 - 插件**不读取、不保存、不转发**任何 API Key / token；代码里没有 `process.env`、没有凭据读取路径。
 - 模型调用由 DSH 宿主的 `llm` 服务发起，用的是你在 DSH 里配置的账号与凭据，凭据存在宿主自己的存储里。
 - 无第三方埋点、无统计 SDK、无远程配置下发。
+- 仓库本身**不含任何密钥**；`.gitignore` 已屏蔽 `.env` / `*.pem` / `*.key` / `id_*` / `credentials*.json` 等常见凭据文件，
+  GitHub 的 secret scanning 与 push protection 均开启。
 
 ### 本机数据清单（全部在浏览器 localStorage）
 

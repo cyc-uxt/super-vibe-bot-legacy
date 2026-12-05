@@ -7,15 +7,20 @@
 </p>
 
 <p align="center">
+  <b>中文</b> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <b>按下 Tab，让下一句话自己长出来。</b><br>
   DSH Web GUI 输入框的「幽灵补全」：本地词库即时补全 + 可选模型整句预测 + 回合建议。
 </p>
 
 <p align="center">
-  <a href="docs/demo/tab-complete-demo.mp4"><img src="docs/demo/tab-complete-demo.png" alt="一直按 Tab 就能自动补全（点击播放演示视频）" width="820"></a>
+  <img src="docs/demo/tab-complete-demo.gif" alt="一直按 Tab 就能自动补全（GIF 演示）" width="840">
 </p>
 
-> 点上面的图看 24 秒演示：敲半句 → 淡蓝虚影接上下一句 → **Tab** 接受 / 再按 **Tab** 换下一条 / **Esc** 先收起。
+> 24 秒演示（GIF 自动循环）：敲半句 → 淡蓝虚影接上下一句 → **Tab** 接受 / 再按 **Tab** 换下一条 / **Esc** 先收起。
+> 想要原始画质的视频：[`docs/demo/tab-complete-demo.mp4`](docs/demo/tab-complete-demo.mp4)（GitHub 不内嵌播放 mp4，下载后看）。
 
 > 原名 `dsh-ghost-completion`，0.8.1 起包名与仓库统一为 `super-vibe-bot`。本仓库是**旧版单文件实现**；
 > 重构后的模块化版本见 [cyc-uxt/super-vibe-bot](https://github.com/cyc-uxt/super-vibe-bot)。

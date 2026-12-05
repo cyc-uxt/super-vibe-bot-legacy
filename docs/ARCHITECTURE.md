@@ -103,9 +103,10 @@
 
 ## 六、运行位置
 
-| 项 | 路径 |
+| 项 | 位置 |
 |---|---|
-| 源码 | `<repo>` |
-| 安装 | `<profile>/node_modules/super-vibe-bot`（Junction → 源码） |
-| 远端 | `github.com/cyc-uxt/super-vibe-bot`（public） |
+| 源码 | 本仓库（插件包目录） |
+| 安装 | `<profile>/node_modules/super-vibe-bot`（Junction / symlink → 源码） |
+| 远端（旧版） | `github.com/cyc-uxt/super-vibe-bot-legacy` |
+| 远端（新版） | `github.com/cyc-uxt/super-vibe-bot` |
 | 生效 | 服务端改动需重启 DSH；客户端随刷新热更新 |
